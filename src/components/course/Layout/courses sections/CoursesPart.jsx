@@ -25,19 +25,26 @@ const CoursesPart = ({
   }) => {
     
   const [layout, setLayout] = useState('grid');
+  const [searchText , setSearchText] = useState(filters.search || '')
+  const [showSuggestions, setShowSuggestions] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFilters((prev) => ({
+        ...prev,
+        search: searchText
+      }))
+
+      setPageNumber(1)
+    }, 300)
+
+    return () => clearTimeout(timer)
+  }, [searchText])
 
   useEffect(() => {
   console.log('CoursesPart courses:', courses);
   console.log('length:', courses.length);
-  }, [courses]);
-
-  if (courses.length === 0) {
-    return (
-      <div className="text-center py-10 text-gray-500">
-        دوره‌ای یافت نشد.
-      </div>
-    );
-  }
+  }, [courses])
 
     const handleSortChange = (value) => {
     if (value === 'all') {
@@ -83,16 +90,49 @@ const CoursesPart = ({
           </div>
         </div>
         
-        <div className='flex items-center w-[63%]'>
+        <div className='relative flex items-center w-[63%]'>
             <input type="text"
-            className='w-full h-full pr-5 border-2 rounded-2xl outline-[#2196F3]'
-            value={filters.search} 
-            onChange={(e) => setFilters({...filters, search: e.target.value})} 
-            placeholder='جستجو کنید ...'/>
+            className='w-full h-full pr-5 pl-12 border-2 rounded-2xl outline-[#2196F3]'
+            value={searchText} 
+            onChange={(e) => {
+               setSearchText(e.target.value)
+               setShowSuggestions(true)
+            }}
+            onFocus={() => setShowSuggestions(true)}
+            onBlur={() => {
+              setTimeout(() => {
+                setShowSuggestions(false)
+              }, 150)
+            }}
+            placeholder='جستجو کنید ...'
+            />
             
-            <div className='relative left-11'>
+            <div className='absolute left-4 pointer-events-none'>
               <img src={searchIcon} alt="search icon" />
             </div>
+
+            {showSuggestions && searchText.trim() && (
+            <div className="absolute top-full right-0 mt-2 w-full bg-white border rounded-xl shadow-lg z-50 overflow-hidden">
+              {courses.length > 0 ? (
+                courses.map((course) => (
+                  <div
+                    key={course.id}
+                    onMouseDown={() => {
+                      setSearchText(course.title);
+                      setShowSuggestions(false);
+                    }}
+                    className="px-4 py-3 cursor-pointer hover:bg-gray-100 transition"
+                  >
+                    {course.title}
+                  </div>
+                ))
+                  ) : (
+                    <div className="px-4 py-3 text-gray-500 text-sm">
+                      دوره‌ای با این عنوان پیدا نشد.
+                    </div>
+                  )}
+            </div>
+          )}
         </div>
 
         <div className='w-[25%]'>
@@ -119,9 +159,19 @@ const CoursesPart = ({
       <div className={layout === 'grid' 
        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 w-[1005px] pt-5' 
        : 'flex flex-col'}>
-        {courses.map((course) => (
-          <CourseCard key={course.id} course={course} layout={layout} />
-        ))}
+            {courses.length > 0 ? (
+              courses.map((course) => (
+                <CourseCard
+                  key={course.id}
+                  course={course}
+                  layout={layout}
+                />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-10 text-gray-500">
+                دوره‌ای با این مشخصات یافت نشد.
+              </div>
+            )}
       </div>
       <CoursePagination pageNumber={pageNumber} totalPages={totalPages} setPageNumber={setPageNumber} />
     </div>

@@ -4,8 +4,8 @@ import calendar from '@/assets/images/NewCalendar.png'
 
 const BlogCard = ({ id , image , title , description , date , viewCount}) => {
   return (
-    <div className='w-[405px] flex flex-col gap-3'>
-      <div className='w-full h-[280px] shrink-0 overflow-hidden relative rounded-3xl'>
+    <div className='w-[405px] bg-[#ffffff] shadow-md rounded-[24px] p-4 flex flex-col gap-3'>
+      <div className='w-full h-[220px] shrink-0 overflow-hidden relative rounded-3xl'>
         <img className='w-full h-full object-cover' src={image} alt="blog card image" />
       </div>
        

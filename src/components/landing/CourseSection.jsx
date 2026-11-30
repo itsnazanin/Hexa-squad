@@ -3,10 +3,6 @@ import noteIcon from '../../assets/images/note.svg';
 import clockIcon from '../../assets/images/clock.svg';
 import calendarIcon from '../../assets/images/calendar.svg';
 import { useCourses } from '@/features/courses/hooks/useCourses';
-import htmlpics from '../../assets/images/htmlpics.png';
-import reactpics from '../../assets/images/reactpics.png';
-import pythonpics from '../../assets/images/pythonpics.png';
-import netpics from '../../assets/images/.netpics.png';
 import LikeButton from '../LikeButton';
 import { Link } from 'react-router-dom';
 
@@ -23,7 +19,6 @@ const CourseSection = () => {
 
      const courses = (data?.result?.courses ?? []).slice(0,4)
 
-     const images = [htmlpics, reactpics, pythonpics, netpics];
 
 
 
@@ -38,7 +33,8 @@ const CourseSection = () => {
 
                <div className="w-full flex justify-center gap-6 mt-4 flex-wrap">
                  {courses.map((course) => (
-                    <div key={course.id} className="w-[270px] shadow bg-white transition-transform duration-300 hover:scale-105 rounded-2xl p-3 cursor-pointer">
+                   <Link key={course.id} to={`/courses/${course.id}`}>
+                    <div className="w-[270px] shadow bg-white transition-transform duration-300 hover:scale-105 rounded-2xl p-3 cursor-pointer">
 
                         <img src={course.thumbnail} alt={course.title} className="w-full h-[150px] rounded-xl object-cover"/>
                         <h3 className="mt-3 font-bold text-[#263238]">{course.title}</h3>
@@ -71,6 +67,8 @@ const CourseSection = () => {
                           </div>
                         </div>
                     </div>
+                   </Link>
+
                     ))
                }
 

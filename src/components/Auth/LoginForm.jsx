@@ -1,5 +1,5 @@
 
-function LoginForm({ formData, onChange, error }) {
+function LoginForm({ formData, onChange, error , onForgotPassword }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="w-full flex flex-col gap-4 mt-8">
@@ -44,10 +44,7 @@ function LoginForm({ formData, onChange, error }) {
           </span>
         </label>
 
-        <button
-          type="button"
-          className="text-[#2196F3] underline cursor-pointer text-[14px]"
-        >
+        <button type="button" className="text-[#2196F3] underline cursor-pointer text-[14px]" onClick={onForgotPassword} >
           رمز عبور را فراموش کردم
         </button>
       </div>

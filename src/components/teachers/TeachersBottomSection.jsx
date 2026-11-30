@@ -1,6 +1,10 @@
-import { ArrowLeft, ArrowRight, DatabaseBackup, GitBranch, Github, Laptop, PaintBucket, Rocket, Search, Youtube } from 'lucide-react'
+import { ArrowRight, DatabaseBackup, Laptop, PaintBucket, Rocket, Search } from 'lucide-react'
 import nazanin from "@/assets/images/nazanin.jpeg"
-import Linkedin from '@/assets/icons/Linkedin'
+import Linkedin from '@/assets/icons/linkedin.svg'
+import Github from "@/assets/icons/Github.svg"
+import Youtube from "@/assets/icons/youtube.svg"
+import { useState } from 'react'
+import { Pagination , PaginationContent , PaginationItem, PaginationLink , PaginationPrevious , PaginationNext} from "@/components/ui/pagination"
 
 const categories = [
     {
@@ -21,53 +25,61 @@ const categories = [
     }
 ]
 
-
 const teacherInfo = [
     {
         id:1,
         name: "سارا کریمی",
         job: "مدرس بک اند",
         info: "توسعه دهنده بک اند و متخصص Node.js با تجربه کاری گسترده",
-        image: {nazanin}
     },
     {
         id:2,
         name: "مهدی رضایی",
         job: "مدرس فرانت اند",
         info: "توسعه دهنده فرانت اند با بیش از ۵ سال تجربه در آموزش برنامه نویسی",
-        image: {nazanin}
     },
     {
         id:3,
         name: "نگار احمدی",
         job: "مدرس پایگاه داده",
         info: "متخصص پایگاه داده و SQL با بیش از ۴ سال تجربه",
-        image: {nazanin}
     },
     {
         id:4,
         name: "علی محمدی",
         job: "مدرس فول استک",
         info: "توسعه دهنده فول استک با تمرکز بر Node.js و React",
-        image: {nazanin}
     },
     {
         id:5,
         name: "مهسا نادری",
         job: "مدرس برنامه نویسی پایتون",
         info: "متخصص پایتون و هوش مصنوعی با سابقه تدریس حرفه ای",
-        image: {nazanin}
     },
     {
         id:6,
         name: "رضا کاوه",
         job: "مدرس طراحی وب",
         info: "طراح و توسعه دهنده وب با تمرکز بر تجربه کاربری  ui/ux",
-        image: {nazanin}
     }
 ]
 
+const ITEMS_PER_PAGE = 4
+
 function TeachersBottomSection() {
+
+    const [currentPage,setCurrentPage] = useState(1)
+
+    const totalPages = Math.ceil(
+        teacherInfo.length / ITEMS_PER_PAGE
+    )
+
+    const startIndex = ( currentPage - 1 ) * ITEMS_PER_PAGE
+
+    const currentTeachers = teacherInfo.slice(
+        startIndex,
+        startIndex + ITEMS_PER_PAGE
+    )
   return (
     <>
      <div className='flex flex-col w-full items-center gap-4'>
@@ -89,13 +101,13 @@ function TeachersBottomSection() {
             </div>
         </div>
 
-        <div className="w-[82%] h-[800px] grid grid-cols-2 gap-5 mt-[50px] mb-10">
-            {teacherInfo.map((teacher)=> (
+        <div className="w-[82%] grid grid-cols-2 gap-5 mt-[50px] mb-10">
+            {currentTeachers.map((teacher)=> (
                 <div key={teacher.id} className='bg-white pr-6 py-6 rounded-[24px] shadow-md flex gap-4'>
                     <div className='w-[150px] h-full relative'>
                         <img src={nazanin} className='w-full h-full object-cover rounded-[18px]' alt="nazanin" />
                     </div>
-                    <div className='flex flex-col gap-2 w-[70%] relative'>
+                    <div className='flex flex-col gap-2 w-[70%] ml-4 relative'>
                         <span className='py-2 px-5 bg-blue-100 absolute left-0 w-fit rounded-[24px] font-semibold text-blue-500'>10 دوره</span>
                         <h1 className='font-bold text-[20px]'>{teacher.name}</h1>
                         <p className='text-[14px] text-[#263238]'>{teacher.job}</p>
@@ -103,9 +115,9 @@ function TeachersBottomSection() {
 
                         <div className='flex justify-between items-center'>
                             <div className='flex items-center gap-4 pt-3'>
-                                <Youtube className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300' />
-                                <Github className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300'/>
-                                <Linkedin className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300'/>
+                                <img src={Youtube} alt="youtube icon" className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300' />
+                                <img src={Github} alt="github icon" className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300'/>
+                                <img src={Linkedin} alt="linkedin icon" className='bg-gray-200 p-2 rounded-full h-10 w-10 cursor-pointer transition-colors hover:bg-gray-300'/>
                             </div>
                             <div className='border flex gap-2 py-2 px-3 rounded-[24px] text-blue-500 hover:bg-blue-100 cursor-pointer items-center '>
                                <button className=''>مشاهده پروفایل</button> 
@@ -117,6 +129,69 @@ function TeachersBottomSection() {
                 </div>
             ))}
         </div>
+
+
+        
+        <Pagination dir="rtl" className="mb-10">
+          <PaginationContent className="gap-2">
+
+            <PaginationItem>
+            <PaginationPrevious
+                href="#"
+                onClick={(e) => {
+                e.preventDefault();
+
+                if (currentPage > 1) {
+                    setCurrentPage(currentPage - 1);
+                }
+                }}
+                className={
+                currentPage === 1
+                    ? "pointer-events-none opacity-40"
+                    : ""
+                }
+            />
+            </PaginationItem>
+
+            {Array.from(
+            { length: totalPages },
+            (_, index) => index + 1
+            ).map((page) => (
+            <PaginationItem key={page}>
+                <PaginationLink
+                href="#"
+                isActive={currentPage === page}
+                onClick={(e) => {
+                    e.preventDefault();
+                    setCurrentPage(page);
+                }}
+                >
+                {page}
+                </PaginationLink>
+            </PaginationItem>
+            ))}
+
+            <PaginationItem>
+            <PaginationNext
+                href="#"
+                onClick={(e) => {
+                e.preventDefault();
+
+                if (currentPage < totalPages) {
+                    setCurrentPage(currentPage + 1);
+                }
+                }}
+                className={
+                currentPage === totalPages
+                    ? "pointer-events-none opacity-40"
+                    : ""
+                }
+            />
+            </PaginationItem>
+
+          </PaginationContent>
+        </Pagination>
+
      </div>
     </>
   )

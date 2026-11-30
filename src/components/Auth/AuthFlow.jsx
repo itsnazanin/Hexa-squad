@@ -1,22 +1,35 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/components/Auth/AuthContext";
 import { useAuthModal } from "@/components/Auth/AuthModalContext";
-import { resendLoginApi } from "@/core/services/api/auth.api";
-import { useNavigate } from "react-router-dom";
+
+import {
+  resendForgotLoginCodeApi,
+  resendLoginApi,
+  sendForgotLoginCodeApi,
+} from "@/core/services/api/auth.api";
 
 import AuthModal from "./AuthModal";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 import FinishRegister from "./FinishRegister";
+import ForgotPasswordModal from "./ForgotPasswordModal";
+
 import Verifection from "@/features/auth/components/Verifection";
 
 function AuthFlow() {
   const { step, switchStep, closeAuthModal } = useAuthModal();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const { login, verifyLogin, sendRegisterCode, verifyRegisterCode, completeRegister } = useAuth();
+  const {
+    login,
+    verifyLogin,
+    sendRegisterCode,
+    verifyRegisterCode,
+    completeRegister,
+  } = useAuth();
 
   const [loginData, setLoginData] = useState({
     phone: "",
@@ -42,7 +55,10 @@ function AuthFlow() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const [forgotModalOpen, setForgotModalOpen] = useState(false);
+  const [forgotPhone, setForgotPhone] = useState("");
 
+  // ---------------- CLOSE AUTH MODAL ----------------
 
   const handleCloseAuthModal = () => {
     setLoginData({
@@ -66,11 +82,14 @@ function AuthFlow() {
       method: "phone",
     });
 
+    setForgotPhone("");
+    setForgotModalOpen(false);
     setError("");
+
     closeAuthModal();
   };
 
-
+  // ---------------- LOGIN ----------------
 
   const handleLoginChange = (event) => {
     const { name, value } = event.target;
@@ -82,18 +101,6 @@ function AuthFlow() {
 
     setError("");
   };
-
-  const handleRegisterChange = (event) => {
-    const { name, value } = event.target;
-
-    setRegisterData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setError("");
-  };
-
 
   const handleLogin = async () => {
     try {
@@ -139,6 +146,7 @@ function AuthFlow() {
       });
 
       handleCloseAuthModal();
+      navigate("/dashboard");
     } catch (err) {
       setError(
         err?.response?.data?.message ||
@@ -174,6 +182,18 @@ function AuthFlow() {
     }
   };
 
+  // ---------------- REGISTER ----------------
+
+  const handleRegisterChange = (event) => {
+    const { name, value } = event.target;
+
+    setRegisterData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setError("");
+  };
 
   const handleRegister = async () => {
     if (!registerData.phone.trim()) {
@@ -276,7 +296,7 @@ function AuthFlow() {
 
     if (
       email.trim() &&
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
     ) {
       setError("ایمیل وارد شده معتبر نیست");
       return;
@@ -309,7 +329,7 @@ function AuthFlow() {
       });
 
       handleCloseAuthModal();
-      navigate("/dashboard")
+      navigate("/dashboard");
     } catch (err) {
       setError(
         err?.response?.data?.message ||
@@ -321,82 +341,184 @@ function AuthFlow() {
     }
   };
 
+  // ---------------- FORGOT PASSWORD ----------------
+
+  const handleForgotPassword = async () => {
+    const phone = forgotPhone.trim();
+
+    if (!phone) {
+      setError("شماره موبایل خود را وارد کنید");
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      setError("");
+
+      await sendForgotLoginCodeApi({
+        phone,
+      });
+
+      
+      setVerificationData({
+        identifier: phone,
+        method: "phone",
+      });
+
+      
+      setVerificationCode("");
+
+      
+      setForgotModalOpen(false);
+
+      
+      switchStep("forgotPasswordVerifyCode");
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+          err.message ||
+          "ارسال کد تأیید ناموفق بود"
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleForgotPasswordResend = async () => {
+    try {
+      setIsLoading(true);
+      setError("");
+
+      await resendForgotLoginCodeApi({
+        phone: verificationData.identifier,
+      });
+
+      return true;
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+          err.message ||
+          "ارسال مجدد کد ناموفق بود"
+      );
+
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // ---------------- RENDER ----------------
 
+  const handleSubmit = {
+    login: handleLogin,
+    loginVerifyCode: handleLoginVerifyCode,
+    register: handleRegister,
+    registerVerifyCode: handleRegisterVerifyCode,
+    finishRegister: handleFinishRegister,
+    forgotPasswordVerifyCode: handleLoginVerifyCode,
+  }[step] || handleLogin;
+
   return (
-    <AuthModal
-      onClose={handleCloseAuthModal}
-      onSubmit={
-        step === "login"
-          ? handleLogin
-          : step === "loginVerifyCode"
-            ? handleLoginVerifyCode
-            : step === "register"
-              ? handleRegister
-              : step === "registerVerifyCode"
-                ? handleRegisterVerifyCode
-                : handleFinishRegister
-      }
-      isLoading={isLoading}
-    >
-      {step === "login" && (
-        <LoginForm
-          formData={loginData}
-          onChange={handleLoginChange}
-          error={error}
-        />
-      )}
+    <>
+      <AuthModal
+        onClose={handleCloseAuthModal}
+        onSubmit={handleSubmit}
+        isLoading={isLoading}
+      >
+        {step === "login" && (
+          <LoginForm
+            formData={loginData}
+            onChange={handleLoginChange}
+            error={error}
+            onForgotPassword={() => {
+              setError("");
+              setForgotPhone("");
+              setForgotModalOpen(true);
+            }}
+          />
+        )}
 
-      {step === "loginVerifyCode" && (
-        <Verifection
-          phone={verificationData.identifier}
-          code={verificationCode}
-          onCodeChange={setVerificationCode}
-          error={error}
-          isLoading={isLoading}
-          onResend={handleLoginResend}
-          modal={() => {
-            setVerificationCode("");
+        {(step === "loginVerifyCode" ||
+          step === "forgotPasswordVerifyCode") && (
+          <Verifection
+            phone={verificationData.identifier}
+            code={verificationCode}
+            onCodeChange={(value) => {
+              setVerificationCode(value);
+              setError("");
+            }}
+            error={error}
+            isLoading={isLoading}
+            onResend={
+              step === "forgotPasswordVerifyCode"
+                ? handleForgotPasswordResend
+                : handleLoginResend
+            }
+            modal={() => {
+              setVerificationCode("");
+              setError("");
+              switchStep("login");
+            }}
+            purpose="login"
+          />
+        )}
+
+        {step === "register" && (
+          <RegisterForm
+            formData={registerData}
+            onChange={handleRegisterChange}
+            error={error}
+          />
+        )}
+
+        {step === "registerVerifyCode" && (
+          <Verifection
+            phone={verificationData.identifier}
+            code={verificationCode}
+            onCodeChange={(value) => {
+              setVerificationCode(value);
+              setError("");
+            }}
+            error={error}
+            isLoading={isLoading}
+            onResend={handleRegisterResend}
+            modal={() => {
+              setVerificationCode("");
+              setError("");
+              switchStep("register");
+            }}
+            purpose="register"
+          />
+        )}
+
+        {step === "finishRegister" && (
+          <FinishRegister
+            formData={registerData}
+            onChange={handleRegisterChange}
+            error={error}
+          />
+        )}
+      </AuthModal>
+
+      <ForgotPasswordModal
+        open={forgotModalOpen}
+        onOpenChange={(open) => {
+          setForgotModalOpen(open);
+
+          if (!open) {
             setError("");
-            switchStep("login");
-          }}
-          purpose="login"
-        />
-      )}
-
-      {step === "register" && (
-        <RegisterForm
-          formData={registerData}
-          onChange={handleRegisterChange}
-          error={error}
-        />
-      )}
-
-      {step === "registerVerifyCode" && (
-        <Verifection
-          phone={verificationData.identifier}
-          code={verificationCode}
-          onCodeChange={setVerificationCode}
-          error={error}
-          isLoading={isLoading}
-          onResend={handleRegisterResend}
-          modal={() => {
-            setVerificationCode("");
-            setError("");
-            switchStep("register");
-          }}
-          purpose="register"
-        />
-      )}
-
-      {step === "finishRegister" && (
-        <FinishRegister
-          formData={registerData}
-          onChange={handleRegisterChange}
-          error={error}
-        />
-      )}
-    </AuthModal>
+          }
+        }}
+        phone={forgotPhone}
+        setPhone={(value) => {
+          setForgotPhone(value);
+          setError("");
+        }}
+        onSubmit={handleForgotPassword}
+        isLoading={isLoading}
+        error={error}
+      />
+    </>
   );
 }
 

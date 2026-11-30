@@ -10,9 +10,29 @@ import sass from '../../assets/images/Sass.png';
 import nodejs from '../../assets/images/Nodejs.png';
 import vue from "../../assets/images/Vue.png";
 import figma from "../../assets/images/Figma.png";
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useCourses } from '@/features/courses/hooks/useCourses';
+import useDebounce from '@/features/blogs/hooks/useDebounce';
 
 
 const HeroSection = () => {
+
+  const navigate = useNavigate()
+
+  const [search, setSearch] = useState("")
+
+  const debouncedSearch = useDebounce(search,500)
+
+  const { data , isLoading } = useCourses({
+    page: 1,
+    limit: 5,
+    search: debouncedSearch.trim() || undefined
+  })
+
+  const courses = data?.result?.courses ?? []
+
+
   return (
     <section 
       className="w-screen h-[780px] pt-[100px] bg-gradient-to-t from-[#E3F2FD]"
@@ -45,10 +65,72 @@ const HeroSection = () => {
               <p className='md:text-[96%] lg:text-[100%] whitespace-nowrap md:w-[520px] md:whitespace-nowrap lg:whitespace-nowrap text-base text-center font-semibold'>مرجع اموزش زنده و تعاملی دسترسی به بیش از هفت هزار ویدیوی اموزشی به زبان فارسی .</p>
             </div>
 
-            <div className='w-full flex justify-center items-center md:relative md:bottom-[20px] lg:relative lg:top-3'>   
-              <input className='lg:w-full md:w-full w-[90%] h-14 rounded-2xl bg-white shadow-lg pr-10 outline-none'  type="text" placeholder='چی میخوای یاد بگیری؟' />
-              <img className='relative left-10 ' src={searchIcon} alt="search icon" />
-            </div> 
+
+<div className="w-full flex justify-center items-center md:relative md:bottom-[20px] lg:relative lg:top-3">
+
+  <div className="relative w-[90%] md:w-full">
+
+    {/* Search Input */}
+    <input
+      type="text"
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+      className="w-full h-14 rounded-2xl bg-white shadow-lg pr-10 pl-12 outline-none"
+      placeholder="چی میخوای یاد بگیری؟"
+    />
+
+    {/* Search Icon */}
+    <img
+      className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5"
+      src={searchIcon}
+      alt="search icon"
+    />
+
+    
+    {search.trim().length > 0 && (
+      <div className="absolute top-full mt-2 w-full bg-white rounded-2xl shadow-xl z-50 overflow-hidden">
+
+        {isLoading ? (
+          <p className="p-4 text-sm text-gray-500 text-center">
+            در حال جست‌وجوی دوره‌ها...
+          </p>
+        ) : courses.length > 0 ? (
+
+          courses.map((course) => (
+            <button
+              key={course.id}
+              type="button"
+              onClick={() => {
+                navigate(`/courses/${course.id}`);
+                setSearch("");
+              }}
+              className="w-full flex items-center justify-between gap-3 p-4 text-right hover:bg-blue-50 transition"
+            >
+              <span className="font-medium text-gray-700">
+                {course.title}
+              </span>
+
+              <span className="text-sm text-blue-600 whitespace-nowrap">
+                مشاهده دوره
+              </span>
+            </button>
+          ))
+
+        ) : (
+
+          <p className="p-4 text-sm text-gray-500 text-center">
+            دوره‌ای با این عنوان پیدا نشد.
+          </p>
+
+        )}
+
+      </div>
+    )}
+
+  </div>
+
+</div>
+
 
             <div className='flex gap-4 md:gap-4 ml-6 w-[90%]'>
               {/* box 1 */}

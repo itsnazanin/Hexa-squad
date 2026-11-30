@@ -1,10 +1,25 @@
-import { useEffect, useMemo, useState } from "react";
+
+import { useMemo, useState } from "react";
 
 import FiltersSidebar from "../../../../components/course/Layout/filters section/FiltersSidebar";
 import CoursePart from "../../../../components/course/Layout/courses sections/CoursesPart";
 
 import { useCourses } from "@/features/courses/hooks/useCourses";
 import { useTeachers } from "@/features/courses/hooks/useTeachers";
+
+
+const initialFilters = {
+  price: null ,
+
+  type: {
+    free: false,
+    paid: false,
+  },
+
+  teachers: [],
+
+  search: "",
+};
 
 const CoursePage = () => {
   const rowsOfPage = 8;
@@ -16,31 +31,19 @@ const CoursePage = () => {
     sortType: "",
   });
 
-  const [filters, setFilters] = useState({
-    price: null,
-    type: {
-      free: false,
-      paid: false,
-    },
-    teachers: [],
-    search: "",
-  });
+  const [filters, setFilters] = useState(initialFilters);
 
-  /*
-   * Teachers from backend
-   */
+
   const {
     data: teachersData,
     isLoading: teachersLoading,
+    isError: teachersError,
   } = useTeachers();
 
-  /*
-   * Convert teacher API data
-   * to the shape expected by FiltersSidebar
-   */
+
   const teachers = useMemo(() => {
     return (
-      teachersData?.teachers.map((teacher) => ({
+      teachersData?.teachers?.map((teacher) => ({
         id: teacher.id,
         name: teacher.name,
         image: teacher.avatar,
@@ -49,78 +52,76 @@ const CoursePage = () => {
   }, [teachersData]);
 
 
+  const priceType = useMemo(() => {
+    const { free, paid } = filters.type;
+
+    if (free && !paid) {
+      return "FREE";
+    }
+
+    if (paid && !free) {
+      return "PAID";
+    }
+
+    return undefined;
+  }, [filters.type]);
+
+
   const courseParams = useMemo(() => {
+    return {
+      page: pageNumber,
+      limit: rowsOfPage,
+
+      minPrice: filters.price?.[0],
+      maxPrice: filters.price?.[1],
+
+      search: filters.search.trim() || undefined,
+
+      priceType,
+
+      sortBy: sort.sortingCol || undefined,
+      sortOrder: sort.sortType || undefined,
+
+      teacherIds: filters.teachers.length
+        ? filters.teachers.join(",")
+        : undefined,
+    };
+  }, [pageNumber, filters, sort, priceType]);
+
   
-  return {
-    page: pageNumber,
-    limit: rowsOfPage,
-    minPrice: filters.price?.[0],
-    maxPrice: filters.price?.[1],
-    sortBy: sort.sortingCol || undefined,
-    sortOrder: sort.sortType || undefined
-  };
-}, [pageNumber, filters, sort]);
+  const {
+    data: coursesData,
+    isLoading: coursesLoading,
+    isError: coursesError,
+    error: coursesErrorData,
+  } = useCourses(courseParams);
 
-const {
-  data: coursesData,
-  isLoading: coursesLoading,
-  isError: coursesError,
-  error: coursesErrorData,
-} = useCourses(courseParams);
-
-console.log("courseParams:", courseParams);
-console.log("coursesData:", coursesData);
-console.log("coursesError:", coursesErrorData);
-
-
-  /*
-   * Actual price range returned by backend
-   */
+ 
   const priceRangeData = coursesData?.result?.priceRange;
 
   const minPrice = priceRangeData?.min ?? 0;
   const maxPrice = priceRangeData?.max ?? 0;
 
-  /*
-   * Initialize price filter from backend range.
-   * Do not overwrite a range already chosen by the user.
-   */
-useEffect(() => {
-  if (!priceRangeData || filters.price !== null) return;
 
-  setFilters((prev) => ({
-    ...prev,
-    price: [minPrice, maxPrice],
-  }));
-}, [priceRangeData, minPrice, maxPrice, filters.price]);
-
-  /*
-   * Reset page when filters or sorting change
-   */
-  useEffect(() => {
+  const updateFilters = (updater) => {
+    setFilters(updater);
     setPageNumber(1);
-  }, [
-    filters.search,
-    filters.price,
-    filters.type.free,
-    filters.type.paid,
-    filters.teachers,
-    sort.sortingCol,
-    sort.sortType,
-  ]);
+  };
 
-  /*
-   * Reset filters
-   */
+  
+  const updateSort = (updater) => {
+    setSort(updater);
+    setPageNumber(1);
+  };
+
+
   const resetFilters = () => {
     setFilters({
-      price: [minPrice, maxPrice],
+      ...initialFilters,
       type: {
-        free: false,
-        paid: false,
+        ...initialFilters.type,
       },
       teachers: [],
-      search: "",
     });
 
     setSort({
@@ -131,24 +132,19 @@ useEffect(() => {
     setPageNumber(1);
   };
 
-  /*
-   * Data for rendering
-   */
+
   const courses = coursesData?.result?.courses ?? [];
+
 
   const totalPages =
     coursesData?.result?.pagination?.totalPages ?? 1;
 
-  /*
-   * Loading
-   */
-  if (coursesLoading || teachersLoading || filters.price === null) {
+
+  if (coursesLoading || teachersLoading) {
     return <div>در حال بارگذاری ...</div>;
   }
 
-  /*
-   * Error
-   */
+
   if (coursesError) {
     return (
       <div>
@@ -157,11 +153,17 @@ useEffect(() => {
     );
   }
 
+
+  if (teachersError) {
+    return <div>خطا در دریافت اطلاعات استادان</div>;
+  }
+
   return (
     <div className="max-w-[1440px] flex gap-8 py-6">
+
       <FiltersSidebar
         filters={filters}
-        setFilters={setFilters}
+        setFilters={updateFilters}
         teachers={teachers}
         minPrice={minPrice}
         maxPrice={maxPrice}
@@ -171,15 +173,16 @@ useEffect(() => {
       <CoursePart
         courses={courses}
         filters={filters}
-        setFilters={setFilters}
+        setFilters={updateFilters}
         sort={sort}
-        setSort={setSort}
+        setSort={updateSort}
         pageNumber={pageNumber}
         setPageNumber={setPageNumber}
         totalPages={totalPages}
       />
+
     </div>
   );
 };
 
-export default CoursePage
+export default CoursePage;

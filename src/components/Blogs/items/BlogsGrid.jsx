@@ -15,7 +15,7 @@ const BlogsGrid = ({ data = [] , isError, isLoading }) => {
         return <p className="text-sm text-gray-500">مقاله ای یافت نشد</p>;
     }
   return (
-    <div className="w-full items-center pt-8 space-y-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="w-full items-center pt-8 space-y-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
       {data.map(item => (
         <BlogCard
           key={item.id}

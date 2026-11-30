@@ -12,7 +12,10 @@ const AuthModal = ({ children, onSubmit, onClose , isLoading = false }) => {
 
   const config = authModalConfig[step];
 
-  if (!config) return null;
+  if (!config) {
+    console.error("auth modal config not found for step:", step)
+    return null
+  }
 
   const content = t(config.translateKey, {
     returnObjects: true,
@@ -66,7 +69,9 @@ const AuthModal = ({ children, onSubmit, onClose , isLoading = false }) => {
               disabled={isLoading}
               className="bg-[#2196F3] rounded-[80px] text-white py-4 px-14 disabled:opacity-60"
             >
-              {isLoading ? "در حال پردازش ..." : content.buttonText}
+              {isLoading
+                ? "در حال پردازش..."
+                : content.buttonText || "تأیید و ورود"}
             </button>
           </div>
         </form>

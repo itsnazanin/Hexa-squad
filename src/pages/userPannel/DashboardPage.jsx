@@ -105,13 +105,16 @@ function DashboardPage() {
 
       
       <header className="flex justify-between items-center w-full py-4 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-1">
-          <p className="font-semibold text-sm sm:text-base">HexaSquad</p>
+        <a href="/">
+            <div className="flex items-center gap-1">
+              <p className="font-semibold text-sm sm:text-base">HexaSquad</p>
 
-          <div className="w-7 sm:w-8">
-            <img src={logo} alt="main logo" className="w-full" />
-          </div>
-        </div>
+              <div className="w-7 sm:w-8">
+                <img src={logo} alt="main logo" className="w-full" />
+              </div>
+            </div>
+        </a>
+        
 
         <div className="flex items-center gap-4 sm:gap-6">
           <ShoppingBag

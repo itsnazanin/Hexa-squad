@@ -53,3 +53,12 @@ export const logoutApi = async () => {
   const response = await apiClient.post("/auth/logout")
   return response.data
 }
+
+export const sendForgotLoginCodeApi = (data) => {
+  return apiClient.post("/auth/forgot-password/send-code", data)
+}
+
+
+export const resendForgotLoginCodeApi = (data) => {
+  return apiClient.post("/auth/forgot-password/resend-code", data);
+};

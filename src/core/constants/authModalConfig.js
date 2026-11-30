@@ -10,6 +10,11 @@ export const authModalConfig = {
     footerAction: null,
   },
 
+  forgotPasswordVerifyCode: {
+    translateKey: "loginVerifyCode",
+    footerAction: null,
+  },
+
   register: {
     translateKey: "register",
     footerAction: "login",
