@@ -1,23 +1,33 @@
+
 import React from 'react'
 import vector from '../../../assets/images/vector.png'
 import { normalizeArticle } from '../../../core/services/adapters/normalizeArticle'
 import SmallPostCard from '../Article/SmallPostCard'
 import FeaturedPostCard from './FeaturedPostCard'
 import { Link } from 'react-router-dom'
-import { useBlogs } from '@/features/courses/hooks/useBlogs'
+import { useBlogs } from '@/features/blogs/hooks/useBlogs'
 
 const ArticlesSection = () => {
-
   const { data, error, isLoading } = useBlogs({
     page: 1,
     limit: 4
   })
 
-  console.log('NEWS DATA:', data);
+  if (isLoading) {
+    return (
+      <p className="py-10 text-center text-sm sm:text-base">
+        در حال بارگذاری...
+      </p>
+    )
+  }
 
-
-  if (isLoading) return <p className='text-center py-10'>در حال بارگذاری...</p>
-  if (error) return <p className='text-center py-10'>ارور وجود دارد</p>
+  if (error) {
+    return (
+      <p className="py-10 text-center text-sm sm:text-base">
+        ارور وجود دارد
+      </p>
+    )
+  }
 
   const articles = data?.result?.blogs ?? []
 
@@ -31,43 +41,64 @@ const ArticlesSection = () => {
   const mappedList = listArticles.map(normalizeArticle)
 
   return (
-    <div className='flex flex-col items-center pb-40'>
-      
-      <div className="max-w-[1440px] mx-auto">
-        <div className="flex items-center flex-col">
-          <h2 className="text-[#263238] text-2xl font-extrabold">
+    <section className="w-full overflow-hidden pb-24 pt-10 sm:pb-28 sm:pt-14 lg:pb-32 lg:pt-16">
+
+      {/* Section Title */}
+      <div className="mx-auto mb-8 max-w-[1440px] px-4 sm:mb-10 lg:mb-12">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <h2 className="text-xl font-extrabold text-[#263238] sm:text-2xl lg:text-3xl">
             اخبار و مقالات
           </h2>
-          <img className="pt-2" src={vector} alt="vector" />
+
+          <img
+            className="w-20 max-w-full sm:w-24"
+            src={vector}
+            alt="vector"
+          />
         </div>
       </div>
 
-      
-      <div className="max-w-[1440px] justify-center mx-2 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Articles Grid */}
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8 xl:px-10">
 
-       
-        <div>
+        {/* Featured Article */}
+        <div className="w-full min-w-0">
           {mappedFeatured && (
-            <FeaturedPostCard {...mappedFeatured} />
+            <Link
+              to={`/blogs/${mappedFeatured.id}`}
+              className="block w-full"
+            >
+              <FeaturedPostCard {...mappedFeatured} />
+            </Link>
           )}
         </div>
 
-        
-        <div className="flex flex-col">
+        {/* Small Articles */}
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-5 lg:gap-6">
           {mappedList.map(item => (
-            <SmallPostCard key={item.id} {...item} />
+            <Link
+              key={item.id}
+              to={`/blogs/${item.id}`}
+              className="block w-full min-w-0"
+            >
+              <SmallPostCard {...item} />
+            </Link>
           ))}
         </div>
 
       </div>
-      
-      <Link to="/blogs">
-        <button className='py-3 px-6 relative top-10 rounded-full bg-[#2196F3] text-white font-semibold'>
+
+      {/* View All Button */}
+      <div className="mt-10 flex justify-center sm:mt-12 lg:mt-14">
+        <Link
+          to="/blogs"
+          className="inline-flex items-center justify-center rounded-full bg-[#2196F3] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1976D2] hover:shadow-lg sm:px-8 sm:text-base"
+        >
           مشاهده همه
-        </button>
-      </Link>
-      
-    </div>
+        </Link>
+      </div>
+
+    </section>
   )
 }
 

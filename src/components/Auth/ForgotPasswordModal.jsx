@@ -50,7 +50,7 @@ function ForgotPasswordModal({
             </p>
           )}
 
-          <DialogFooter className="flex gap-6 justify-center text-center ml-[55px]">
+          <DialogFooter className="flex gap-6 w-full justify-center text-center ml-[55px]">
             <button
               type="button"
               onClick={() => onOpenChange(false)}

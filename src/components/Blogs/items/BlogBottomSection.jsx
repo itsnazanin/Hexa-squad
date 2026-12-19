@@ -6,7 +6,7 @@ import FiltersTabs from "@/components/Blogs/features/FiltersTabs";
 import BlogsGrid from "@/components/Blogs/items/BlogsGrid";
 import BlogsPagination from "@/components/Blogs/features/BlogsPagination";
 
-import { useBlogs } from "@/features/courses/hooks/useBlogs";
+import { useBlogs } from "@/features/blogs/hooks/useBlogs";
 import useDebounce from "@/features/blogs/hooks/useDebounce";
 
 const BlogBottomSection = () => {
@@ -22,12 +22,7 @@ const BlogBottomSection = () => {
   const [sortBy, setSortBy] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-  } = useBlogs({
+  const { data, isLoading, isError, error } = useBlogs({
     page: pageNumber,
     limit: rowsOfPage,
     search: debouncedSearch || undefined,
@@ -59,7 +54,7 @@ const BlogBottomSection = () => {
 
   return (
     <div>
-      <div className="flex justify-center gap-6">
+      <div className="flex justify-center gap-3">
         <SerachBox
           value={search}
           onChange={handleSearchChange}

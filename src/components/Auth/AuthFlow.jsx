@@ -89,7 +89,7 @@ function AuthFlow() {
     closeAuthModal();
   };
 
-  // ---------------- LOGIN ----------------
+  
 
   const handleLoginChange = (event) => {
     const { name, value } = event.target;
@@ -182,7 +182,7 @@ function AuthFlow() {
     }
   };
 
-  // ---------------- REGISTER ----------------
+  
 
   const handleRegisterChange = (event) => {
     const { name, value } = event.target;
@@ -341,7 +341,7 @@ function AuthFlow() {
     }
   };
 
-  // ---------------- FORGOT PASSWORD ----------------
+  
 
   const handleForgotPassword = async () => {
     const phone = forgotPhone.trim();
@@ -407,7 +407,7 @@ function AuthFlow() {
     }
   };
 
-  // ---------------- RENDER ----------------
+  
 
   const handleSubmit = {
     login: handleLogin,

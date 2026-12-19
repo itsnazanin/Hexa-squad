@@ -5,9 +5,9 @@ import CourseDetailsList from "@/components/course-details/CourseDetailsList";
 import CourseDetailsTabs from "@/components/course-details/CourseDetailsTabs";
 
 import { useParams } from "react-router-dom";
-import { useCourseById } from "@/features/courses/hooks/useCourseById";
+import { useCourseById } from "@/features/courses/useCourseById";
 import { useState } from "react";
-import { useAddToCart } from "@/features/courses/hooks/useCart";
+import { useAddToCart } from "@/features/courses/useCart";
 
 const CourseDetail = () => {
   const { id } = useParams();

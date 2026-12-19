@@ -117,10 +117,13 @@ function DashboardPage() {
         
 
         <div className="flex items-center gap-4 sm:gap-6">
-          <ShoppingBag
-            size={20}
-            className="hover:text-[#6b6b6bae] cursor-pointer"
-          />
+          <Link to="/cart">
+           <ShoppingBag
+              size={20}
+              className="hover:text-[#6b6b6bae] cursor-pointer"
+            />
+          </Link>
+
 
           <Bell
             size={20}

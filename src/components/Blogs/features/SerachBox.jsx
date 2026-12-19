@@ -3,12 +3,12 @@ import searchIcon from '@/assets/images/search.png'
 
 const SearchBox = ({ value, onChange }) => {
   return (
-    <div className="relative w-[50%]">
+    <div className="relative w-full min-w-0 md:w-1/2">
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full outline-none h-14 rounded-2xl shadow-lg pr-4 pl-12"
+        className="w-full outline-none h-12 sm:h-14 rounded-2xl shadow-lg pr-4 pl-12 text-sm sm:text-base"
         placeholder="دنبال چی میگردی"
       />
 

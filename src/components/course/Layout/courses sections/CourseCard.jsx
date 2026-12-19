@@ -1,3 +1,4 @@
+
 import React from "react";
 import noteIcon from "../../../../assets/images/note.svg";
 import clockIcon from "../../../../assets/images/clock.svg";
@@ -8,184 +9,173 @@ import LikeButton from "../../../../components/LikeButton";
 import { Link } from "react-router-dom";
 
 const CourseCard = ({ course, layout }) => {
-
   const startDate = course.startDate
     ? new Date(course.startDate).toLocaleDateString("fa-IR")
     : "تاریخ نامشخص";
 
+  const isList = layout === "list";
+
   return (
     <div
-      className={
-        layout === "list"
-          ? "flex flex-row gap-5 w-full items-center bg-[#ffffff] rounded-3xl shadow-md px-6 py-6 mt-4"
-          : "flex flex-col w-fit bg-[#ffffff] h-fit rounded-3xl shadow-md px-3 py-4 gap-4"
-      }
+      className={`${
+        isList
+          ? "flex flex-col sm:flex-row gap-4 sm:gap-5 items-start sm:items-center"
+          : "flex flex-col gap-4"
+      } w-full min-w-0 h-full bg-white rounded-3xl shadow-md p-4 sm:p-5`}
     >
       {/* Image */}
-      <div>
-        <img
-          className={
-            layout === "list"
-              ? "w-32 h-32 object-cover rounded-2xl"
-              : "w-full h-36 object-cover rounded-2xl"
-          }
-          src={course.thumbnail}
-          alt={course.title}
-        />
+      <div
+        className={`${
+          isList
+            ? "w-full sm:w-32 sm:min-w-32"
+            : "w-full"
+        } min-w-0`}
+      >
+        <Link to={`/courses/${course.id}`}>
+          <img
+            className={`${
+              isList
+                ? "w-full h-44 sm:w-32 sm:h-32"
+                : "w-full h-40 sm:h-44"
+            } object-cover rounded-2xl`}
+            src={course.thumbnail}
+            alt={course.title}
+          />
+        </Link>
       </div>
 
-      <div>
+      {/* Content */}
+      <div className="flex flex-col flex-1 min-w-0 w-full">
         {/* Title */}
-        <Link to={`/courses/${course.id}`}>
-          <h3 className="text-[18px] font-bold mb-2">
+        <Link
+          to={`/courses/${course.id}`}
+          className="min-w-0"
+        >
+          <h3 className="text-base sm:text-lg font-bold mb-2 break-words line-clamp-2">
             {course.title}
           </h3>
         </Link>
-        
 
-        {layout === "list" ? (
-          <div>
+        {isList ? (
+          <div className="flex flex-col w-full min-w-0">
             {/* Description */}
-            <p className="text-[#263238] w-[500px] text-sm">
+            <p className="text-[#263238] text-sm leading-6 break-words line-clamp-3">
               {course.shortDescription}
             </p>
 
-            <div className="flex gap-8 items-center justify-between">
-              <div className="bg-[#ECEFF1] whitespace-nowrap mt-3 flex gap-4 rounded-3xl py-3 px-4 text-sm text-[#263238]">
-
-                <span className="flex items-center gap-1">
-                  <span className="w-5 h-4 mb-1">
-                    <img
-                      src={teacherIcon}
-                      alt="teacher icon"
-                    />
-                  </span>
-
-                  <p>
+            {/* Course info */}
+            <div className="flex flex-col xl:flex-row gap-3 xl:gap-5 xl:justify-between xl:items-center mt-3">
+              <div className="bg-[#ECEFF1] flex flex-wrap gap-x-4 gap-y-3 rounded-2xl py-3 px-4 text-xs sm:text-sm text-[#263238] w-full min-w-0">
+                {/* Teacher */}
+                <span className="flex items-center gap-1 min-w-0">
+                  <img
+                    className="w-5 h-4 shrink-0"
+                    src={teacherIcon}
+                    alt="teacher icon"
+                  />
+                  <span className="break-words">
                     {course.teacher?.name}
-                  </p>
+                  </span>
                 </span>
 
                 {/* Students */}
-                <span className="flex items-center">
-                  <span className="w-5 h-4 mb-1">
-                    <img
-                      src={userIcon}
-                      alt="user icon"
-                    />
-                  </span>
-
-                  <p>
+                <span className="flex items-center gap-1">
+                  <img
+                    className="w-5 h-4 shrink-0"
+                    src={userIcon}
+                    alt="user icon"
+                  />
+                  <span>
                     {course.studentCount} دانش آموز
-                  </p>
+                  </span>
                 </span>
 
-                
-                <span className="flex items-center border gap-1">
+                {/* Lessons */}
+                <span className="flex items-center gap-1">
+                  <img
+                    className="w-5 h-4 shrink-0"
+                    src={noteIcon}
+                    alt="note icon"
+                  />
                   <span>
-                    <img
-                      className="w-5 h-4"
-                      src={noteIcon}
-                      alt="note icon"
-                    />
-                  </span>
-
-                  <p>
                     {course.lessonCount} درس
-                  </p>
-                 
+                  </span>
                 </span>
 
                 {/* Duration */}
-                <span className="flex items-center">
-                  <span className="w-5 h-4">
-                    <img
-                      src={clockIcon}
-                      alt="clock icon"
-                    />
-                  </span>
-
-                  <p>
+                <span className="flex items-center gap-1">
+                  <img
+                    className="w-5 h-4 shrink-0"
+                    src={clockIcon}
+                    alt="clock icon"
+                  />
+                  <span>
                     {course.courseTime} ساعت
-                  </p>
+                  </span>
                 </span>
 
-                
-                <span className="flex items-center">
-                  <span className="w-5 h-4">
-                    <img
-                      src={calendarIcon}
-                      alt="calendar icon"
-                    />
-                  </span>
-
-                  <p>
+                {/* Date */}
+                <span className="flex items-center gap-1">
+                  <img
+                    className="w-5 h-4 shrink-0"
+                    src={calendarIcon}
+                    alt="calendar icon"
+                  />
+                  <span>
                     {startDate}
-                  </p>
+                  </span>
                 </span>
               </div>
 
               {/* Price */}
-              <div className="flex gap-1 pt-4">
-                <span className="text-[#2196F3]">
+              <div className="flex items-center gap-1 pt-1 xl:pt-0 shrink-0">
+                <span className="text-[#2196F3] font-bold">
                   {course.price?.toLocaleString("fa-IR")}
                 </span>
-
-                <p className="text-[#263238]">
+                <p className="text-[#263238] text-sm">
                   تومان
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          <div>
-
+          <div className="w-full min-w-0">
             {/* Course info */}
-            <div className="flex gap-6 pt-3 pb-2 px-4 w-fit mt-3 whitespace-nowrap bg-[#ECEFF1] rounded-full text-[#263238] text-xs justify-center items-center">
-
+            <div className="flex flex-wrap gap-x-4 gap-y-3 mt-3 py-3 px-4 w-full min-w-0 bg-[#ECEFF1] rounded-2xl text-[#263238] text-xs">
               {/* Lessons */}
-              <div className="flex justify-center gap-0.5">
+              <div className="flex items-center gap-1">
                 <img
-                  className="mb-1"
+                  className="w-4 h-4 shrink-0"
                   src={noteIcon}
                   alt="note icon"
                 />
-
-                <p>{course.lessonCount}درس</p>
-
+                <p>{course.lessonCount} درس</p>
               </div>
 
               {/* Duration */}
-              <div className="flex justify-center gap-0.5">
+              <div className="flex items-center gap-1">
                 <img
-                  className="mb-1"
+                  className="w-4 h-4 shrink-0"
                   src={clockIcon}
                   alt="clock icon"
                 />
-
-                <p>
-                  {course.courseTime} ساعت
-                </p>
+                <p>{course.courseTime} ساعت</p>
               </div>
 
               {/* Date */}
-              <div className="flex justify-center gap-0.5">
+              <div className="flex items-center gap-1">
                 <img
-                  className="mb-1"
+                  className="w-4 h-4 shrink-0"
                   src={calendarIcon}
                   alt="calendar icon"
                 />
-
-                <p>
-                  {startDate}
-                </p>
+                <p>{startDate}</p>
               </div>
             </div>
 
             {/* Teacher + Students */}
-            <div className="flex justify-between pt-3 pr-1 items-center text-[#263238] text-xs">
-
-              <p className="font-semibold">
+            <div className="flex flex-wrap justify-between gap-2 pt-3 px-1 items-center text-[#263238] text-xs">
+              <p className="font-semibold break-words">
                 مدرس: {course.teacher?.name}
               </p>
 
@@ -195,20 +185,18 @@ const CourseCard = ({ course, layout }) => {
             </div>
 
             {/* Price + Like */}
-            <div className="flex justify-between items-center pt-4">
-
+            <div className="flex flex-wrap justify-between items-center gap-3 pt-4">
               <LikeButton data={course} />
 
               <div className="flex items-center gap-2">
-                <span className="text-[#2196F3] font-bold text-[18px]">
+                <span className="text-[#2196F3] font-bold text-base sm:text-lg">
                   {course.price?.toLocaleString("fa-IR")}
                 </span>
 
-                <p>
+                <p className="text-sm">
                   تومان
                 </p>
               </div>
-
             </div>
           </div>
         )}

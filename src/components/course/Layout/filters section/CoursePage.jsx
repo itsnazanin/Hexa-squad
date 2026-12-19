@@ -4,20 +4,16 @@ import { useMemo, useState } from "react";
 import FiltersSidebar from "../../../../components/course/Layout/filters section/FiltersSidebar";
 import CoursePart from "../../../../components/course/Layout/courses sections/CoursesPart";
 
-import { useCourses } from "@/features/courses/hooks/useCourses";
-import { useTeachers } from "@/features/courses/hooks/useTeachers";
-
+import { useCourses } from "@/features/courses/useCourses";
+import { useTeachers } from "@/features/teachers/useTeachers";
 
 const initialFilters = {
-  price: null ,
-
+  price: null,
   type: {
     free: false,
     paid: false,
   },
-
   teachers: [],
-
   search: "",
 };
 
@@ -33,13 +29,14 @@ const CoursePage = () => {
 
   const [filters, setFilters] = useState(initialFilters);
 
+  // Mobile filter panel
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const {
     data: teachersData,
     isLoading: teachersLoading,
     isError: teachersError,
   } = useTeachers();
-
 
   const teachers = useMemo(() => {
     return (
@@ -51,21 +48,14 @@ const CoursePage = () => {
     );
   }, [teachersData]);
 
-
   const priceType = useMemo(() => {
     const { free, paid } = filters.type;
 
-    if (free && !paid) {
-      return "FREE";
-    }
-
-    if (paid && !free) {
-      return "PAID";
-    }
+    if (free && !paid) return "FREE";
+    if (paid && !free) return "PAID";
 
     return undefined;
   }, [filters.type]);
-
 
   const courseParams = useMemo(() => {
     return {
@@ -88,7 +78,6 @@ const CoursePage = () => {
     };
   }, [pageNumber, filters, sort, priceType]);
 
-  
   const {
     data: coursesData,
     isLoading: coursesLoading,
@@ -96,31 +85,25 @@ const CoursePage = () => {
     error: coursesErrorData,
   } = useCourses(courseParams);
 
- 
   const priceRangeData = coursesData?.result?.priceRange;
 
   const minPrice = priceRangeData?.min ?? 0;
   const maxPrice = priceRangeData?.max ?? 0;
-
 
   const updateFilters = (updater) => {
     setFilters(updater);
     setPageNumber(1);
   };
 
-  
   const updateSort = (updater) => {
     setSort(updater);
     setPageNumber(1);
   };
 
-
   const resetFilters = () => {
     setFilters({
       ...initialFilters,
-      type: {
-        ...initialFilters.type,
-      },
+      type: { ...initialFilters.type },
       teachers: [],
     });
 
@@ -132,35 +115,31 @@ const CoursePage = () => {
     setPageNumber(1);
   };
 
-
   const courses = coursesData?.result?.courses ?? [];
-
 
   const totalPages =
     coursesData?.result?.pagination?.totalPages ?? 1;
 
-
   if (coursesLoading || teachersLoading) {
-    return <div>در حال بارگذاری ...</div>;
+    return <div className="p-6">در حال بارگذاری ...</div>;
   }
-
 
   if (coursesError) {
     return (
-      <div>
+      <div className="p-6">
         {coursesErrorData?.message || "خطایی رخ داده است"}
       </div>
     );
   }
 
-
   if (teachersError) {
-    return <div>خطا در دریافت اطلاعات استادان</div>;
+    return <div className="p-6">خطا در دریافت اطلاعات استادان</div>;
   }
 
   return (
-    <div className="max-w-[1440px] flex gap-8 py-6">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-3 py-6 sm:px-5 lg:flex-row lg:items-start lg:gap-8 lg:px-8">
 
+      {/* Filters sidebar */}
       <FiltersSidebar
         filters={filters}
         setFilters={updateFilters}
@@ -168,21 +147,27 @@ const CoursePage = () => {
         minPrice={minPrice}
         maxPrice={maxPrice}
         reset={resetFilters}
+        isOpen={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
       />
 
-      <CoursePart
-        courses={courses}
-        filters={filters}
-        setFilters={updateFilters}
-        sort={sort}
-        setSort={updateSort}
-        pageNumber={pageNumber}
-        setPageNumber={setPageNumber}
-        totalPages={totalPages}
-      />
+      {/* Courses */}
+      <main className="min-w-0 w-full flex-1">
+        <CoursePart
+          courses={courses}
+          filters={filters}
+          setFilters={updateFilters}
+          sort={sort}
+          setSort={updateSort}
+          pageNumber={pageNumber}
+          setPageNumber={setPageNumber}
+          totalPages={totalPages}
+          onOpenFilters={() => setIsFilterOpen(true)}
+        />
+      </main>
 
     </div>
   );
 };
 
-export default CoursePage;
+export default CoursePage

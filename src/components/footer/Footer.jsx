@@ -1,3 +1,4 @@
+
 import hexa from '../../assets/images/hexa.png'
 import copyRight from '../../assets/images/copyright.svg'
 import Linkedin from '../../assets/icons/Linkedin'
@@ -6,65 +7,124 @@ import Twitter from '../../assets/icons/Twitter'
 import Facebook from '../../assets/icons/Facebook'
 import Instagram from '../../assets/icons/Instagram'
 
-
 const Footer = () => {
   return (
-    <div className='w-full bg-[#252641] h-[553px] flex flex-col items-center'>
-       <div className='flex flex-col justify-center gap-10'>
-          <div className='flex flex-col items-center gap-4 text-white'>
-            <span className='flex items-center justify-center gap-2'>
-              <img className='pt-12' src={hexa} alt="footer logo" />
-              <h2 className='pt-14 font-bold text-2xl'>هگزا اسکواد</h2>
-            </span>
-            <p className='text-xl w-[58%] text-center font-light'>هدف ما سهولت دسترسی و دریافت  خدمات از همه ی نقاط کشور با کمترین تعرفه و بدون نیاز  مراجعه حضوری در کل فرایند ثبت </p> 
+    <footer className="w-full bg-[#252641] px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-14">
+
+      {/* Main Content */}
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-8 sm:gap-10 lg:gap-12">
+
+        {/* Logo & Description */}
+        <div className="flex w-full flex-col items-center gap-4 text-center text-white">
+
+          <div className="flex items-center justify-center gap-2">
+            <img
+              className="w-10 sm:w-12"
+              src={hexa}
+              alt="footer logo"
+            />
+
+            <h2 className="text-xl font-bold sm:text-2xl">
+              هگزا اسکواد
+            </h2>
           </div>
 
-          <div className='flex flex-col items-center gap-4 text-white'>
-            <p className='font-light text-base'>برای دریافت اخبار از طریق ایمیل ثبت نام  کنید</p>
-            <div className='flex items-center justify-center'>
-              <button className='py-2 px-4 bg-[#2196F3] rounded-full relative right-12 z-10 cursor-pointer'>خبرم کن!</button>
-              <input className='bg-white w-[400px] h-[56px] rounded-full border-none relative left-14 shadow-md outline-none pr-[230px] font-[Yekan]' type="text" placeholder='Example@gmail.com'/>
-            </div>
-          </div>
+          <p className="w-full max-w-2xl text-sm font-light leading-7 sm:text-base lg:text-xl">
+            هدف ما سهولت دسترسی و دریافت خدمات از همه ی نقاط کشور با کمترین تعرفه و بدون نیاز به مراجعه حضوری در کل فرایند ثبت
+          </p>
 
-          <div className='font-light pt-2 text-[#FFFFFF] opacity-60 flex items-center justify-center gap-10'> 
-            <p className='border-l pl-8 cursor-pointer'>دوره های آموزشی</p>
-            <p className='cursor-pointer'>درباره ما</p>
-            <p className='border-r pr-8 cursor-pointer'>قوانین و مقررات</p>
-          </div>
-       </div>
+        </div>
 
-       <div className='bg-[#00000033] flex items-center justify-between px-12 rounded-2xl py-5 mt-16 w-[90%]'>
-          <div className='text-white flex gap-3'>
-            <img src={copyRight} alt="copyRight" />
-            <p>تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد</p>
-          </div>
+        {/* Newsletter */}
+        <div className="flex w-full flex-col items-center gap-4 text-white">
 
-          <div className='flex gap-4'>
+          <p className="text-center text-sm font-light sm:text-base">
+            برای دریافت اخبار از طریق ایمیل ثبت نام کنید
+          </p>
 
-            <div className='flex items-center justify-center cursor-pointer w-8 h-8 bg-[#263238] rounded-full'>
-              <Linkedin className="text-white hover:text-[#2196F3]" />
-            </div>
+          <div className="flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:items-center">
 
-            <div className='flex items-center justify-center cursor-pointer w-8 h-8 bg-[#263238] rounded-full'>
-              <Whatsapp className="text-white hover:text-[#2196F3]" />
-            </div>
+            <input
+              className="h-12 w-full min-w-0 rounded-full border-none bg-white px-5 text-sm text-[#263238] shadow-md outline-none sm:h-14 sm:flex-1 sm:px-6"
+              type="email"
+              placeholder="Example@gmail.com"
+            />
 
-            <div className='flex items-center justify-center cursor-pointer w-8 h-8 bg-[#263238] rounded-full'>
-              <Twitter className="text-white hover:text-[#2196F3]" />
-            </div>
-
-            <div className='flex items-center justify-center cursor-pointer w-8 h-8 bg-[#263238] rounded-full'>
-             <Facebook className='text-white hover:text-[#2196F3]' />
-            </div>
-
-            <div className='flex items-center justify-center cursor-pointer w-8 h-8 bg-[#263238] rounded-full'>
-             <Instagram className="text-white hover:text-[#2196F3]" />
-            </div>
+            <button
+              type="button"
+              className="h-12 shrink-0 rounded-full bg-[#2196F3] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1976D2] sm:h-14 sm:px-8"
+            >
+              خبرم کن!
+            </button>
 
           </div>
-       </div>
-    </div>
+        </div>
+
+        {/* Footer Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 pt-2 text-center text-sm font-light text-white opacity-60 sm:gap-x-8 sm:text-base">
+
+          <p className="cursor-pointer border-l pl-5 sm:pl-8">
+            دوره های آموزشی
+          </p>
+
+          <p className="cursor-pointer">
+            درباره ما
+          </p>
+
+          <p className="cursor-pointer border-r pr-5 sm:pr-8">
+            قوانین و مقررات
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="mx-auto mt-10 flex w-full max-w-[1440px] flex-col items-center justify-between gap-5 rounded-2xl bg-[#00000033] px-4 py-5 sm:mt-12 sm:px-6 lg:flex-row lg:px-10">
+
+        {/* Copyright */}
+        <div className="flex items-center justify-center gap-2 text-center text-xs leading-6 text-white sm:text-sm lg:text-right">
+
+          <img
+            className="h-4 w-4 shrink-0"
+            src={copyRight}
+            alt="copyRight"
+          />
+
+          <p>
+            تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد
+          </p>
+
+        </div>
+
+        {/* Social Media */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+
+          <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#263238]">
+            <Linkedin className="text-white transition-colors hover:text-[#2196F3]" />
+          </div>
+
+          <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#263238]">
+            <Whatsapp className="text-white transition-colors hover:text-[#2196F3]" />
+          </div>
+
+          <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#263238]">
+            <Twitter className="text-white transition-colors hover:text-[#2196F3]" />
+          </div>
+
+          <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#263238]">
+            <Facebook className="text-white transition-colors hover:text-[#2196F3]" />
+          </div>
+
+          <div className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#263238]">
+            <Instagram className="text-white transition-colors hover:text-[#2196F3]" />
+          </div>
+
+        </div>
+
+      </div>
+
+    </footer>
   )
 }
 

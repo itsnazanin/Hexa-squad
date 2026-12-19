@@ -29,3 +29,7 @@ export const changePasswordApi = async (passwordData) => {
 
   return data;
 };
+
+export const uploadMyAvatarApi = (formData) => {
+  return apiClient.post("/users/me/avatar" , formData )
+}

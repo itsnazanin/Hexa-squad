@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCreateComment } from "@/features/courses/hooks/useCreateComment";
+import { useCreateComment } from "@/features/courses/useCreateComment";
 
 const CommentForm = ({ courseId, onClose }) => {
   const [content, setContent] = useState("");

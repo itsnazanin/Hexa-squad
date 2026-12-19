@@ -1,7 +1,7 @@
 
 import { useParams, useNavigate } from "react-router-dom";
 
-import { usePayOrder } from "@/features/courses/hooks/useCart";
+import { usePayOrder } from "@/features/courses/useCart";
 
 const PaymentPage = () => {
   const { orderId } = useParams();

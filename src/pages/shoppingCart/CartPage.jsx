@@ -6,7 +6,7 @@ import {
   useCart,
   useRemoveFromCart,
   useCheckout,
-} from "@/features/courses/hooks/useCart";
+} from "@/features/courses/useCart";
 
 import { useAuth } from "@/components/Auth/AuthContext";
 

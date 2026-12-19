@@ -1,4 +1,4 @@
-import { useCourseComments } from "@/features/courses/hooks/useCourseComments";
+import { useCourseComments } from "@/features/courses/useCourseComments";
 import CommentItem from "@/components/course-details/comment/CommentItem";
 import CommentForm from "@/components/course-details/comment/CommentForm";
 

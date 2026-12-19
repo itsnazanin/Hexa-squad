@@ -57,17 +57,17 @@ export const AuthProvider = ({ children }) => {
     return result;
   };
 
-  // مرحله اول ثبت‌نام: ارسال کد تأیید
+  
   const sendRegisterCode = async (data) => {
     return await sendRegisterCodeApi(data);
   };
 
-  // مرحله دوم ثبت‌نام: تأیید کد پیامکی
+  
   const verifyRegisterCode = async (data) => {
     return await verifyRegisterCodeApi(data);
   };
 
-  // مرحله سوم ثبت‌نام: تکمیل اطلاعات و ایجاد حساب
+  
   const completeRegister = async (data) => {
     const result = await completeRegisterApi(data);
 
@@ -97,7 +97,7 @@ export const AuthProvider = ({ children }) => {
       try {
         await refreshProfile();
       } catch {
-        // اگر توکن معتبر نباشد، refreshProfile آن را پاک می‌کند.
+        // 
       } finally {
         setLoading(false);
       }
