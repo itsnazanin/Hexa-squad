@@ -1,9 +1,12 @@
-
+import { useTranslation } from 'react-i18next'
 import vector from '../../assets/images/vector.png'
 import favoriteChart from '../../assets/images/favorite-chart.png'
 import briefcase from '../../assets/images/briefcase.png'
 
 const Services = () => {
+
+  const { t } = useTranslation()
+
   return (
     <div className='w-full max-w-[1200px] mx-auto pb-10 sm:pb-16 pt-10 sm:pt-16'>
 
@@ -12,7 +15,7 @@ const Services = () => {
         {/* Title */}
         <div className='flex items-center flex-col'>
           <h2 className="text-[#263238] text-xl sm:text-2xl font-extrabold">
-            خدمات ما
+            {t("home.service.title")}
           </h2>
 
           <img
@@ -35,11 +38,11 @@ const Services = () => {
             />
 
             <p className='font-bold pt-4 text-lg sm:text-xl text-[#263238] text-center'>
-              سادگی خدمات
+              {t("home.service.simplicityOfServices")}
             </p>
 
             <p className='text-xs pt-2 text-center leading-6 max-w-[280px]'>
-              تجربه یادگیری آسان با دسترسی سریع به دوره‌ها و خدمات آموزشی
+              {t("home.service.serviceText")}
             </p>
 
           </div>
@@ -54,11 +57,11 @@ const Services = () => {
             />
 
             <p className='font-bold pt-4 text-lg sm:text-xl text-[#263238] text-center'>
-              فرصت شغلی
+              {t("home.service.JobOpportunity")}
             </p>
 
             <p className='text-xs pt-2 text-center leading-6 max-w-[280px]'>
-              با کسب مهارت‌های کاربردی، مسیر ورود به بازار کار و فرصت‌های شغلی را هموار کنید
+              {t("home.service.JobText")}
             </p>
 
           </div>
@@ -73,11 +76,11 @@ const Services = () => {
             />
 
             <p className='font-bold pt-4 text-lg sm:text-xl text-[#263238] text-center'>
-              مدرک معتبر
+              {t("home.service.ValidCertificate")}
             </p>
 
             <p className='text-xs pt-2 text-center leading-6 max-w-[280px]'>
-              با دریافت گواهینامه معتبر، مهارت‌ها و دستاوردهای آموزشی خود را به نمایش بگذارید
+              {t("home.service.CertificateText")}
             </p>
 
           </div>

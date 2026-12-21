@@ -1,7 +1,14 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { LogOut } from "lucide-react";
+import { useNavigate, NavLink } from "react-router-dom";
+
+import {
+  LayoutDashboard,
+  BookOpen,
+  UserRound,
+  KeyRound,
+  MoreHorizontal,
+  LogOut,
+} from "lucide-react";
 
 import UserInfo from "./UserInfo";
 import SidebarMenu from "./SidebarMenu";
@@ -23,6 +30,7 @@ function PannelSidebar() {
 
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [openMoreMenu, setOpenMoreMenu] = useState(false);
 
   const handleLogout = async () => {
     if (isLoggingOut) return;
@@ -31,7 +39,6 @@ function PannelSidebar() {
 
     try {
       await logout();
-
       setOpenLogoutDialog(false);
       navigate("/");
     } catch (error) {
@@ -41,77 +48,152 @@ function PannelSidebar() {
     }
   };
 
+  const mobileLinkClass = ({ isActive }) =>
+    `flex flex-1 flex-col items-center justify-center gap-1 py-2 transition-colors ${
+      isActive ? "text-[#2196F3]" : "text-gray-500"
+    }`;
+
   return (
     <>
-      <aside className="flex w-[16%] flex-col justify-between gap-4 bg-white pl-5 py-12 pr-8">
-
-        <div>
+      {/* Sidebar / Mobile Header */}
+      <aside className="flex w-full shrink-0 flex-col justify-between gap-4 bg-white px-4 py-4 md:h-dvh md:w-[240px] md:px-5 md:py-10 lg:w-[250px] lg:pl-5 lg:pr-8 lg:py-12">
+        <div className="min-w-0">
+          {/* Profile - visible on mobile and desktop */}
           <UserInfo />
-          <SidebarMenu />
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:block">
+            <SidebarMenu />
+          </div>
         </div>
 
-        {/* Logout Button */}
+        {/* Desktop Logout */}
         <button
           type="button"
           onClick={() => setOpenLogoutDialog(true)}
-          className="mr-3 mb-12 flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-70"
+          className="hidden md:flex mr-2 lg:mr-3 mb-6 lg:mb-12 w-fit items-center gap-2 transition-opacity hover:opacity-70"
         >
-          <LogOut className="text-red-500" />
-
-          <span className="text-red-500">
+          <LogOut className="shrink-0 text-red-500" size={20} />
+          <span className="whitespace-nowrap text-sm text-red-500 lg:text-base">
             خروج از حساب
           </span>
         </button>
-
       </aside>
 
-      {/* Logout Confirmation Dialog */}
+      {/* Mobile Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-100 bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.06)] md:hidden">
+        <nav className="relative flex items-center justify-around px-3 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))]">
+          <NavLink
+            to="/dashboard"
+            end
+            className={mobileLinkClass}
+            onClick={() => setOpenMoreMenu(false)}
+          >
+            <LayoutDashboard size={22} />
+            <span className="text-[11px] font-medium">داشبورد</span>
+          </NavLink>
+
+          <NavLink
+            to="/dashboard/courses"
+            className={mobileLinkClass}
+            onClick={() => setOpenMoreMenu(false)}
+          >
+            <BookOpen size={22} />
+            <span className="text-[11px] font-medium">دوره‌های من</span>
+          </NavLink>
+
+          <NavLink
+            to="/dashboard/profile"
+            className={mobileLinkClass}
+            onClick={() => setOpenMoreMenu(false)}
+          >
+            <UserRound size={22} />
+            <span className="text-[11px] font-medium">پروفایل</span>
+          </NavLink>
+
+          <button
+            type="button"
+            onClick={() => setOpenMoreMenu((prev) => !prev)}
+            className={`flex flex-1 flex-col items-center justify-center gap-1 py-2 transition-colors ${
+              openMoreMenu ? "text-[#2196F3]" : "text-gray-500"
+            }`}
+          >
+            <MoreHorizontal size={22} />
+            <span className="text-[11px] font-medium">بیشتر</span>
+          </button>
+
+          {/* More Menu */}
+          {openMoreMenu && (
+            <div className="absolute bottom-full left-4 right-4 mb-3 rounded-2xl border border-gray-100 bg-white p-2 shadow-lg">
+              <NavLink
+                to="/dashboard/change-password"
+                onClick={() => setOpenMoreMenu(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-xl p-3 text-sm transition-colors ${
+                    isActive
+                      ? "bg-blue-50 text-[#2196F3]"
+                      : "text-gray-600 hover:bg-gray-50"
+                  }`
+                }
+              >
+                <KeyRound size={19} />
+                تغییر رمز عبور
+              </NavLink>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenMoreMenu(false);
+                  setOpenLogoutDialog(true);
+                }}
+                className="flex w-full items-center gap-3 rounded-xl p-3 text-sm text-red-500 transition-colors hover:bg-red-50"
+              >
+                <LogOut size={19} />
+                خروج از حساب
+              </button>
+            </div>
+          )}
+        </nav>
+      </div>
+
+      {/* Logout Confirmation */}
       <Dialog
         open={openLogoutDialog}
         onOpenChange={(open) => {
-          if (!isLoggingOut) {
-            setOpenLogoutDialog(open);
-          }
+          if (!isLoggingOut) setOpenLogoutDialog(open);
         }}
       >
         <DialogContent
           dir="rtl"
-          className="sm:max-w-[400px] rounded-2xl bg-white"
+          className="w-[calc(100%-24px)] rounded-2xl bg-white p-4 sm:w-full sm:max-w-[400px] sm:p-6"
         >
-          <DialogHeader>
-            <DialogTitle className="text-right text-lg font-bold text-[#263238]">
+          <DialogHeader className="gap-2">
+            <DialogTitle className="text-right text-base font-bold text-[#263238] sm:text-lg">
               خروج از حساب کاربری
             </DialogTitle>
-
-            <DialogDescription className="text-right leading-7 text-gray-500">
+            <DialogDescription className="text-right text-xs leading-7 text-gray-500 sm:text-sm">
               آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟
             </DialogDescription>
           </DialogHeader>
 
-          <DialogFooter className="flex flex-row justify-center mr-5 gap-5 sm:justify-start">
-
-            {/* Cancel */}
+          <DialogFooter className="mt-3 flex flex-col-reverse gap-2 sm:flex-row sm:justify-start sm:gap-3">
             <button
               type="button"
               onClick={() => setOpenLogoutDialog(false)}
               disabled={isLoggingOut}
-              className="rounded-xl border border-gray-200 px-11 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 disabled:opacity-50"
+              className="w-full rounded-xl border border-gray-200 px-6 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 disabled:opacity-50 sm:w-auto"
             >
               انصراف
             </button>
 
-            
             <button
               type="button"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="rounded-xl bg-red-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-600 disabled:opacity-50"
+              className="w-full rounded-xl bg-red-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600 disabled:opacity-50 sm:w-auto"
             >
-              {isLoggingOut
-                ? "در حال خروج..."
-                : "بله، خارج می‌شوم"}
+              {isLoggingOut ? "در حال خروج..." : "بله، خارج می‌شوم"}
             </button>
-
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -1,21 +1,22 @@
 
 import { useEffect, useState } from "react";
+import { Camera } from "lucide-react";
 
 import userProfile from "@/assets/images/author1.jpg";
 
-import { getMyProfileApi, uploadMyAvatarApi } from "@/core/services/api/users.api";
+import {
+  getMyProfileApi,
+  uploadMyAvatarApi,
+} from "@/core/services/api/users.api";
 
 import AvatarUploadModal from "@/components/user-panel/AvatarUploadModal";
 
 function UserInfo() {
   const [user, setUser] = useState(null);
-
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
-
   const [isModalOpen, setIsModalOpen] = useState(false);
-
 
   const fetchProfile = async () => {
     try {
@@ -23,13 +24,7 @@ function UserInfo() {
       setError("");
 
       const result = await getMyProfileApi();
-
-      const profile = result.data;
-
-      console.log("PROFILE RESPONSE:", result);
-      console.log("USER AVATAR:", profile?.avatar);
-
-      setUser(profile);
+      setUser(result.data);
     } catch (err) {
       console.error("UserInfo profile error:", err);
       setError("دریافت اطلاعات کاربر با مشکل مواجه شد.");
@@ -42,54 +37,47 @@ function UserInfo() {
     fetchProfile();
   }, []);
 
+  const handleUploadAvatar = async (file) => {
+    try {
+      setUploading(true);
+      setError("");
 
-const handleUploadAvatar = async (file) => {
-  try {
-    setUploading(true);
-    setError("");
+      const formData = new FormData();
+      formData.append("avatar", file);
 
-    const formData = new FormData();
-    formData.append("avatar", file);
+      const response = await uploadMyAvatarApi(formData);
+      const updatedUser = response.data.data;
 
-    const response = await uploadMyAvatarApi(formData);
+      setUser((prev) => ({
+        ...prev,
+        ...updatedUser,
+      }));
 
-    
-    const updatedUser = response.data.data;
+      setIsModalOpen(false);
+    } catch (err) {
+      console.error("Avatar upload error:", err);
 
-    console.log("UPLOAD RESPONSE:", response.data);
-    console.log("UPDATED AVATAR:", updatedUser?.avatar);
+      setError(
+        err.response?.data?.message ||
+        "آپلود عکس پروفایل ناموفق بود."
+      );
+    } finally {
+      setUploading(false);
+    }
+  };
 
-    console.log("Updated user:", updatedUser);
-
-    setUser((prev) => ({
-      ...prev,
-      ...updatedUser,
-    }));
-
-    
-    setIsModalOpen(false);
-  } catch (err) {
-    console.error("Avatar upload error:", err);
-
-    setError(
-      err.response?.data?.message ||
-      "آپلود عکس پروفایل ناموفق بود."
-    );
-  } finally {
-    setUploading(false);
-  }
-};
-  
   if (loading) {
     return (
-      <div className="flex flex-col items-center gap-4 animate-pulse">
-        <div className="w-20 h-20 rounded-full bg-gray-200" />
-        <div className="w-32 h-4 rounded bg-gray-200" />
-        <div className="w-40 h-3 rounded bg-gray-200" />
+      <div className="flex items-center md:flex-col gap-3 md:gap-4 animate-pulse">
+        <div className="w-12 h-12 md:w-20 md:h-20 rounded-full bg-gray-200 shrink-0" />
+
+        <div className="flex flex-col gap-2 md:items-center">
+          <div className="w-28 h-4 rounded bg-gray-200" />
+          <div className="w-36 h-3 rounded bg-gray-200" />
+        </div>
       </div>
     );
   }
-
 
   if (!user) {
     return (
@@ -99,65 +87,62 @@ const handleUploadAvatar = async (file) => {
     );
   }
 
-  const apiUrl = import.meta.env.VITE_API_URL || ""
-
-  const serverUrl = apiUrl.replace(/\/api\/?$/, "")
-
+  const apiUrl = import.meta.env.VITE_API_URL || "";
+  const serverUrl = apiUrl.replace(/\/api\/?$/, "");
 
   const avatar = user?.avatar
     ? user.avatar.startsWith("http")
       ? user.avatar
       : `${serverUrl}${user.avatar}`
-    : userProfile
-
-    console.log("FINAL AVATAR URL:", avatar);
+    : userProfile;
 
   return (
     <>
-      <div className="flex flex-col gap-4 items-center">
+      <div className="flex flex-row md:flex-col items-center gap-3 md:gap-4">
 
+        {/* Avatar */}
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="relative w-[80px] h-[80px] rounded-full overflow-hidden group"
+          className="relative w-12 h-12 md:w-20 md:h-20 rounded-full overflow-hidden group shrink-0"
           title="تغییر عکس پروفایل"
         >
           <img
             src={avatar}
             alt={user.name || "کاربر"}
             onError={(e) => {
-              e.currentTarget.onerror = null
-              e.currentTarget.src = userProfile
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = userProfile;
             }}
             className="rounded-full object-cover w-full h-full"
           />
 
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs">
-            تغییر عکس
+            <Camera size={18} />
           </div>
         </button>
 
-        
-        <div className="text-center">
-          <h3 className="font-semibold text-[16px]">
+        {/* User Details */}
+        <div className="flex flex-col min-w-0 text-right md:text-center">
+          <h3 className="font-semibold text-sm md:text-base truncate">
             {user.name || "کاربر هگزا اسکواد"}
           </h3>
 
-          <p className="text-[#2e2e2ec7]">
+          <p className="text-xs md:text-sm text-[#2e2e2ec7] truncate max-w-[220px] md:max-w-full">
             {user.email || ""}
           </p>
         </div>
-        
+
         {error && (
-          <p className="text-sm text-red-500 text-center">
+          <p className="text-xs text-red-500 text-center md:hidden">
             {error}
           </p>
         )}
-
-        <hr className="h-1 bg-[#fafeff] w-full" />
       </div>
 
-      {/* مودال آپلود عکس */}
+      {/* Desktop Divider */}
+      <hr className="hidden md:block h-1 bg-[#fafeff] w-full my-4" />
+
       {isModalOpen && (
         <AvatarUploadModal
           isOpen={isModalOpen}
@@ -170,4 +155,4 @@ const handleUploadAvatar = async (file) => {
   );
 }
 
-export default UserInfo;
+export default UserInfo

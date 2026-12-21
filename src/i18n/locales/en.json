@@ -2,12 +2,39 @@
   "common": {
     "home": "Home",
     "courses": "Courses",
+    "teachers": "teachers",
     "blogs": "Blogs",
+    "login": "login",
+    "contactUs": "contact us",
     "search": "Search",
     "loading": "Loading...",
     "error": "Something went wrong",
     "save": "Save",
     "cancel": "Cancel"
+  },
+
+  "home": {
+    "hero": {
+      "subtitle": "Web Design Learning Platform",
+      "title": "Your Programming Learning Hub",
+      "description": "An interactive learning platform offering access to over 7,000 educational videos.",
+      "searchPlaceholder": "What do you want to learn?",
+      "searchLoading": "Searching courses...",
+      "viewCourse": "View Course",
+      "noCoursesFound": "No courses found with this title.",
+      "experiencedTeachers": "Experienced Teachers",
+      "trainingMinutes": "Minutes of Training",
+      "students": "Students"
+    },
+    "service": {
+            "title": "Our Service",
+            "simplicityOfServices": "Simplicity Of Serrvices",
+            "JobOpportunity": "Job Opportunity",
+            "ValidCertificate": "Valid Certificate",
+            "serviceText": "An easy learning experience with quick access to courses and educational services.",
+            "JobText": "Pave the way to the job market and career opportunities by acquiring practical skills.",
+            "CertificateText": "Showcase your skills and educational achievements by obtaining a valid certificate."
+    }
   },
 
    "login": {

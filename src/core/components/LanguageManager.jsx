@@ -6,11 +6,12 @@ const LanguageManager = () => {
     const { i18n } = useTranslation()
 
     useEffect(() => {
-        const direction = getDirection(i18n.language)
+        const language = i18n.resolvedLanguage || "fa"
+        const direction = getDirection(language)
 
-        document.documentElement.lang = i18n.language
+        document.documentElement.lang = language
         document.documentElement.dir = direction
-    },[i18n.language])
+    },[i18n.resolvedLanguage])
 
     return null
 }
