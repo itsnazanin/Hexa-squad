@@ -1,9 +1,10 @@
-
-import React from 'react'
 import eye from '../../../assets/images/eye.png'
 import calendar from '../../../assets/images/newCalendar.png'
+import { useTranslation } from 'react-i18next'
 
 const FeaturedPostCard = ({ title, image, date, viewCount, describe }) => {
+  const { t } = useTranslation()
+
   const safeDescribe = typeof describe === 'string' ? describe : ''
 
   return (
@@ -27,7 +28,7 @@ const FeaturedPostCard = ({ title, image, date, viewCount, describe }) => {
             src={eye}
             alt="view count"
           />
-          <span>{viewCount} بازدید</span>
+          <span>{viewCount} {t("blogs.visit")}</span>
         </span>
 
         <span className="flex items-center gap-2 rounded-full bg-[#DAEEFF] px-3 py-2">

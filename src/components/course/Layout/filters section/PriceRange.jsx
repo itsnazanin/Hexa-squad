@@ -1,12 +1,15 @@
-import { Slider } from "@/components/ui/slider";
+import { Slider } from "@/components/ui/slider"
 
 const PriceRange = ({ value, min, max, onChange }) => {
-    const safeValue = Array.isArray(value) ? value : [min, max];
+
+
+  const safeValue = Array.isArray(value) ? value : [min, max]
+
   return (
     <div className="px-2 py-4 space-y-4">
       <div className="flex justify-between text-sm text-gray-600">
-        <span>{safeValue[0]} تومان</span>
-        <span>{safeValue[1]} تومان</span>
+        <span>{safeValue[0]}</span>
+        <span>{safeValue[1]}</span>
       </div>
 
       <Slider
@@ -19,7 +22,7 @@ const PriceRange = ({ value, min, max, onChange }) => {
         onValueChange={onChange}
       />
     </div>
-  );
-};
+  )
+}
 
-export default PriceRange;
+export default PriceRange

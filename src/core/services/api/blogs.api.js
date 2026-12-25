@@ -2,15 +2,14 @@ import { apiClient } from "@/core/api/apiClient";
 import { getApiLanguage } from "@/core/utils/language";
 
 export const getBlogsApi = async (params = {}) => {
-    const language = getApiLanguage(
-        localStorage.getItem("language") || "fa"
-    )
+    
+    const { lang = "fa" , ...queryParams } = params
 
     const response = await apiClient.get(
         "/blogs", {
             params: {
-                ...params,
-                lang:language
+                ...queryParams,
+                lang: getApiLanguage(lang)
             }
         }
     )

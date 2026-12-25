@@ -6,6 +6,7 @@ import CoursePart from "../../../../components/course/Layout/courses sections/Co
 
 import { useCourses } from "@/features/courses/useCourses";
 import { useTeachers } from "@/features/teachers/useTeachers";
+import { useTranslation } from "react-i18next";
 
 const initialFilters = {
   price: null,
@@ -18,25 +19,35 @@ const initialFilters = {
 };
 
 const CoursePage = () => {
-  const rowsOfPage = 8;
 
-  const [pageNumber, setPageNumber] = useState(1);
+
+  const { i18n } = useTranslation()
+
+  const currentLanguage = i18n.resolvedLanguage || "fa"
+
+  const apiLanguage = currentLanguage === "en" ? "EN" : "FA"
+
+  const rowsOfPage = 8
+
+  const [pageNumber, setPageNumber] = useState(1)
 
   const [sort, setSort] = useState({
     sortingCol: "",
     sortType: "",
-  });
+  })
 
-  const [filters, setFilters] = useState(initialFilters);
+  const [filters, setFilters] = useState(initialFilters)
 
-  // Mobile filter panel
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  
+  const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const {
     data: teachersData,
     isLoading: teachersLoading,
     isError: teachersError,
-  } = useTeachers();
+  } = useTeachers({
+    lang: currentLanguage
+  });
 
   const teachers = useMemo(() => {
     return (
@@ -57,6 +68,7 @@ const CoursePage = () => {
     return undefined;
   }, [filters.type]);
 
+
   const courseParams = useMemo(() => {
     return {
       page: pageNumber,
@@ -66,6 +78,7 @@ const CoursePage = () => {
       maxPrice: filters.price?.[1],
 
       search: filters.search.trim() || undefined,
+      lang: apiLanguage,
 
       priceType,
 
@@ -76,7 +89,7 @@ const CoursePage = () => {
         ? filters.teachers.join(",")
         : undefined,
     };
-  }, [pageNumber, filters, sort, priceType]);
+  }, [pageNumber, filters, sort, priceType , apiLanguage]);
 
   const {
     data: coursesData,

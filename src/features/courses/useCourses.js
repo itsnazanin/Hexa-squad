@@ -5,7 +5,6 @@ export const useCourses = (params = {}) => {
 
   return useQuery({
     queryKey: ["courses",params],
-    queryFn: async () =>  getCourseApi(params),
-    placeholderData: (previousData) => previousData,
+    queryFn: () =>  getCourseApi(params),
   });
 };

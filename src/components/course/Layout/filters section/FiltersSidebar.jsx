@@ -1,7 +1,7 @@
 
 import filterIcon from '../../../../assets/images/filter.svg'
 import trashIcon from '../../../../assets/images/trash.svg'
-
+import { useTranslation } from 'react-i18next'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger} from "../../../ui/accordion"
 
 import PriceRange from "../../../../components/course/Layout/filters section/PriceRange"
@@ -9,12 +9,15 @@ import CourseType from "../../../../components/course/Layout/filters section/Cou
 import TeacherSelect from "../../../../components/course/Layout/filters section/TeacherSelect"
 
 const FiltersContent = ({ filters, setFilters, teachers, minPrice, maxPrice, reset }) => {
+
+  const { t } = useTranslation()
+
   return (
     <>
       <div className="flex items-center justify-between rounded-2xl bg-[#ECEFF1] px-3 py-2">
         <div className="flex items-center gap-2">
           <img src={filterIcon} alt="" className="h-5 w-5" />
-          <p>فیلترها</p>
+          <p>{t("courses.filters.title")}</p>
         </div>
 
         <button
@@ -32,7 +35,7 @@ const FiltersContent = ({ filters, setFilters, teachers, minPrice, maxPrice, res
           defaultValue={["price", "type", "teachers"]}
         >
           <AccordionItem value="price">
-            <AccordionTrigger>قیمت</AccordionTrigger>
+            <AccordionTrigger>{t("courses.filters.price")}</AccordionTrigger>
             <AccordionContent>
               <PriceRange
                 value={filters?.price ?? [minPrice, maxPrice]}
@@ -46,7 +49,7 @@ const FiltersContent = ({ filters, setFilters, teachers, minPrice, maxPrice, res
           </AccordionItem>
 
           <AccordionItem value="type">
-            <AccordionTrigger>نوع دوره</AccordionTrigger>
+            <AccordionTrigger>{t("courses.filters.courseType")}</AccordionTrigger>
             <AccordionContent>
               <CourseType
                 value={filters?.type ?? { free: false, paid: false }}
@@ -58,7 +61,7 @@ const FiltersContent = ({ filters, setFilters, teachers, minPrice, maxPrice, res
           </AccordionItem>
 
           <AccordionItem value="teachers" className="last:border-none">
-            <AccordionTrigger>اساتید</AccordionTrigger>
+            <AccordionTrigger>{t("courses.filters.teachers")}</AccordionTrigger>
             <AccordionContent>
               <TeacherSelect
                 teachers={teachers}
@@ -85,6 +88,8 @@ const FiltersSidebar = ({ filters, setFilters, teachers, minPrice, maxPrice, res
     reset,
   }
 
+  const { t } = useTranslation()
+
   return (
     <>
       {/* Desktop Sidebar */}
@@ -104,7 +109,7 @@ const FiltersSidebar = ({ filters, setFilters, teachers, minPrice, maxPrice, res
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b px-4 py-3">
-              <h3 className="font-semibold">فیلتر دوره‌ها</h3>
+              <h3 className="font-semibold">{t("courses.filters.mobileTitle")}</h3>
 
               <button
                 type="button"
@@ -127,7 +132,7 @@ const FiltersSidebar = ({ filters, setFilters, teachers, minPrice, maxPrice, res
                 onClick={onClose}
                 className="h-12 w-full rounded-xl bg-[#2196F3] font-medium text-white transition hover:bg-blue-600"
               >
-                اعمال فیلترها
+               {t("courses.filters.apply")}
               </button>
             </div>
           </div>

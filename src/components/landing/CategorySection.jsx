@@ -6,8 +6,12 @@ import game from '../../assets/images/game.png'
 import network from '../../assets/images/network.png'
 import design from '../../assets/images/design.png'
 import CategoryCard from './CategoryCard'
+import { useTranslation } from 'react-i18next'
 
 const CategorySection = () => {
+
+  const { t } = useTranslation()
+
   return (
     <section className="relative isolate w-full max-w-[1440px] mx-auto py-16 sm:py-20 lg:py-28 overflow-hidden">
 
@@ -43,12 +47,12 @@ const CategorySection = () => {
         {/* Text */}
         <div className="w-full max-w-[600px] lg:max-w-[420px] mx-auto flex flex-col gap-4 sm:gap-5 pt-4 sm:pt-8 lg:pt-20 text-center lg:text-right">
 
-          <h2 className="text-[#263238] font-bold text-2xl sm:text-[28px] lg:text-[30px] leading-relaxed">
-            دسته بندی دوره ها
+          <h2 className="text-[#263238] text-left font-bold text-2xl sm:text-[28px] lg:text-[30px] leading-relaxed">
+            {t("categories.title")}
           </h2>
 
-          <p className="text-[#455A64] text-sm sm:text-base leading-7 sm:leading-8">
-            علاقه‌ات را پیدا کن، مسیر یادگیری‌ات را انتخاب کن و قدم‌به‌قدم به یک متخصص تبدیل شو.
+          <p className="text-[#455A64] text-left text-sm sm:text-base leading-7 sm:leading-8">
+            {t("categories.description")}
           </p>
 
         </div>
@@ -60,8 +64,8 @@ const CategorySection = () => {
           <div className="w-full min-w-0">
             <CategoryCard
               image={datapic}
-              title="تحلیل داده"
-              description="استخراج، بررسی و تحلیل داده‌ها برای کشف الگوها و کمک به تصمیم‌گیری‌های هوشمندانه"
+              title={t("categories.dataAnalysis")}
+              description={t("categories.dataText")}
             />
           </div>
 
@@ -69,9 +73,9 @@ const CategorySection = () => {
           <div className="w-full min-w-0 sm:translate-y-8 lg:translate-y-10">
             <CategoryCard
               image={game}
-              title="بازی"
+              title={t("categories.game")}
               offset={true}
-              description="طراحی و توسعه بازی‌های تعاملی، آشنایی با موتورهای بازی‌سازی و خلق تجربه‌های سرگرم‌کننده"
+              description={t("categories.gameText")}
             />
           </div>
 
@@ -79,8 +83,8 @@ const CategorySection = () => {
           <div className="w-full min-w-0">
             <CategoryCard
               image={network}
-              title="امنیت شبکه"
-              description="آشنایی با مفاهیم امنیت سایبری، شناسایی آسیب‌پذیری‌ها و محافظت از شبکه‌ها و اطلاعات"
+              title={t("categories.security")}
+              description={t("categories.securityText")}
             />
           </div>
 
@@ -88,9 +92,9 @@ const CategorySection = () => {
           <div className="w-full min-w-0 sm:translate-y-8 lg:translate-y-10">
             <CategoryCard
               image={design}
-              title="وب دیزاین"
+              title={t("categories.webDesign")}
               offset={true}
-              description="یادگیری طراحی رابط کاربری مدرن، اصول تجربه کاربری و ساخت صفحات جذاب و واکنش‌گرا"
+              description={t("categories.webDesignText")}
             />
           </div>
 

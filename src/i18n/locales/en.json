@@ -37,6 +37,43 @@
     }
   },
 
+    "courses": {
+        "sectionTitle": "Courses",
+        "lesson": "Lessons",
+        "hour": "Hours",
+        "teacher": "Instructor",
+        "student": "Students",
+        "currency": "Toman",
+        "viewAll": "View All",
+        "loading": "Loading...",
+        "error": "Failed to load courses",
+        "price": "Tooman",
+        "filters": {
+          "title": "Filters",
+          "reset": "Reset filters",
+          "price": "Price",
+          "courseType": "Course type",
+          "teachers": "Instructors",
+          "mobileTitle": "Course filters",
+          "apply": "Apply filters"
+        },
+        "freeType": "Free",
+        "paidType": "Paid"
+  },
+
+   "categories": {
+        "title": "Courses Categories",
+        "description": "Find your passion, choose your learning path, and become an expert, step by step.",
+        "dataAnalysis": "Data Analysis",
+        "dataText": "Extracting, examining, and analyzing data to uncover patterns and support informed decision-making.",
+        "game": "Game",
+        "gameText": "Designing and developing interactive games, familiarizing oneself with game engines, and creating entertaining experiences.",
+        "security": "Network Security",
+        "securityText": "Understanding cybersecurity concepts, identifying vulnerabilities, and protecting networks and information.",
+        "webDesign": "Web Design",
+        "webDesignText": "Learning modern UI design, UX principles, and how to build engaging, responsive pages."
+    },
+
    "login": {
         "title": "Log in",
         "footerText": "Don't have an account?",
@@ -44,6 +81,33 @@
         "buttonText": "recieve verify code"
         
     },
+
+    "teachers": {
+        "sectionTitle": "Top Instructors",
+        "loading": "Loading...",
+        "error": "Failed to load instructors",
+        "previous": "Previous slide",
+        "next": "Next slide"
+    },
+
+    "blogs": {
+        "title": "News and Articles",
+        "loading":"Loading...",
+        "visit": "visit",
+        "viewAll": "View All"
+    },
+
+        "footer": {
+            "logo": "Hexa Squad",
+            "description": "Our goal is to ensure easy access to services from anywhere in the country at the lowest possible rates, with no need for in-person visits throughout the entire registration process.",
+            "text": "Sign up to receive news via email.",
+            "tellMe": "Tell me!",
+            "courses":"Training Courses",
+            "aboutUs": "About Us",
+            "rules": "Rules and Regulations",
+            "copyRight": "All material and intellectual rights for this collection belong to HexaSquad.ir."
+        },
+
     "loginVerifyCode": {
         "title": "Verify your code",
         "footerText": "Didn't recieve the code?",

@@ -1,8 +1,12 @@
-
+import { useTranslation } from 'react-i18next'
 import eye from '../../../assets/images/eye.png'
 import calendar from '../../../assets/images/newCalendar.png'
 
 const SmallPostCard = ({ title, image, date, viewCount, describe }) => {
+
+  const { t } = useTranslation()
+
+
   return (
     <div className="flex w-full min-w-0 flex-col gap-4 rounded-2xl pt-4 sm:flex-row sm:items-start sm:gap-4 sm:pt-6 lg:gap-5 lg:pt-8">
 
@@ -35,7 +39,7 @@ const SmallPostCard = ({ title, image, date, viewCount, describe }) => {
               src={eye}
               alt="view count"
             />
-            <span>{viewCount} بازدید</span>
+            <span>{viewCount} {t("blogs.visit")}</span>
           </span>
 
           <span className="flex items-center gap-2">

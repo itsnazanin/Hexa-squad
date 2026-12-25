@@ -1,17 +1,14 @@
-
-import React from "react";
+import { useTranslation } from "react-i18next";
 import noteIcon from "../../../../assets/images/note.svg";
 import clockIcon from "../../../../assets/images/clock.svg";
-import calendarIcon from "../../../../assets/images/calendar.svg";
 import teacherIcon from "../../../../assets/icons/teacher.svg";
 import userIcon from "../../../../assets/icons/userprofile.svg";
 import LikeButton from "../../../../components/LikeButton";
 import { Link } from "react-router-dom";
 
 const CourseCard = ({ course, layout }) => {
-  const startDate = course.startDate
-    ? new Date(course.startDate).toLocaleDateString("fa-IR")
-    : "تاریخ نامشخص";
+
+  const { t } = useTranslation()
 
   const isList = layout === "list";
 
@@ -65,7 +62,7 @@ const CourseCard = ({ course, layout }) => {
 
             {/* Course info */}
             <div className="flex flex-col xl:flex-row gap-3 xl:gap-5 xl:justify-between xl:items-center mt-3">
-              <div className="bg-[#ECEFF1] flex flex-wrap gap-x-4 gap-y-3 rounded-2xl py-3 px-4 text-xs sm:text-sm text-[#263238] w-full min-w-0">
+              <div className="bg-[#ECEFF1] flex flex-wrap gap-x-4 gap-y-3 rounded-2xl py-3 px-4 text-xs sm:text-sm text-[#263238] w-fit min-w-0">
                 {/* Teacher */}
                 <span className="flex items-center gap-1 min-w-0">
                   <img
@@ -86,7 +83,7 @@ const CourseCard = ({ course, layout }) => {
                     alt="user icon"
                   />
                   <span>
-                    {course.studentCount} دانش آموز
+                    {course.studentCount} {t("courses.student")}
                   </span>
                 </span>
 
@@ -98,7 +95,7 @@ const CourseCard = ({ course, layout }) => {
                     alt="note icon"
                   />
                   <span>
-                    {course.lessonCount} درس
+                    {course.lessonCount} {t("courses.lesson")}
                   </span>
                 </span>
 
@@ -110,30 +107,20 @@ const CourseCard = ({ course, layout }) => {
                     alt="clock icon"
                   />
                   <span>
-                    {course.courseTime} ساعت
+                    {course.courseTime} {t("courses.hour")}
                   </span>
                 </span>
 
-                {/* Date */}
-                <span className="flex items-center gap-1">
-                  <img
-                    className="w-5 h-4 shrink-0"
-                    src={calendarIcon}
-                    alt="calendar icon"
-                  />
-                  <span>
-                    {startDate}
-                  </span>
-                </span>
+               
               </div>
 
               {/* Price */}
-              <div className="flex items-center gap-1 pt-1 xl:pt-0 shrink-0">
+              <div className="flex items-center gap-2 pt-1 xl:pt-0 shrink-0">
                 <span className="text-[#2196F3] font-bold">
                   {course.price?.toLocaleString("fa-IR")}
                 </span>
                 <p className="text-[#263238] text-sm">
-                  تومان
+                 {t("courses.price")}
                 </p>
               </div>
             </div>
@@ -141,7 +128,7 @@ const CourseCard = ({ course, layout }) => {
         ) : (
           <div className="w-full min-w-0">
             {/* Course info */}
-            <div className="flex flex-wrap gap-x-4 gap-y-3 mt-3 py-3 px-4 w-full min-w-0 bg-[#ECEFF1] rounded-2xl text-[#263238] text-xs">
+            <div className="flex items-center justify-center gap-x-4 gap-y-3 mt-2 mb-3 py-2 px-4 w-full min-w-0 bg-[#ECEFF1] rounded-2xl text-[#263238] text-[14px]">
               {/* Lessons */}
               <div className="flex items-center gap-1">
                 <img
@@ -149,7 +136,7 @@ const CourseCard = ({ course, layout }) => {
                   src={noteIcon}
                   alt="note icon"
                 />
-                <p>{course.lessonCount} درس</p>
+                <p>{course.lessonCount} {t("courses.lesson")}</p>
               </div>
 
               {/* Duration */}
@@ -159,28 +146,20 @@ const CourseCard = ({ course, layout }) => {
                   src={clockIcon}
                   alt="clock icon"
                 />
-                <p>{course.courseTime} ساعت</p>
+                <p>{course.courseTime} {t("courses.hour")}</p>
               </div>
 
-              {/* Date */}
-              <div className="flex items-center gap-1">
-                <img
-                  className="w-4 h-4 shrink-0"
-                  src={calendarIcon}
-                  alt="calendar icon"
-                />
-                <p>{startDate}</p>
-              </div>
+              
             </div>
 
             {/* Teacher + Students */}
             <div className="flex flex-wrap justify-between gap-2 pt-3 px-1 items-center text-[#263238] text-xs">
               <p className="font-semibold break-words">
-                مدرس: {course.teacher?.name}
+                {t("courses.teacher")} : {course.teacher?.name}
               </p>
 
               <p>
-                {course.studentCount} دانشجو
+                {course.studentCount} {t("courses.student")}
               </p>
             </div>
 
@@ -188,13 +167,13 @@ const CourseCard = ({ course, layout }) => {
             <div className="flex flex-wrap justify-between items-center gap-3 pt-4">
               <LikeButton data={course} />
 
-              <div className="flex items-center gap-2">
-                <span className="text-[#2196F3] font-bold text-base sm:text-lg">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[#2196F3] font-bold text-[14px] sm:text-lg">
                   {course.price?.toLocaleString("fa-IR")}
                 </span>
 
                 <p className="text-sm">
-                  تومان
+                  {t("courses.price")}
                 </p>
               </div>
             </div>

@@ -2,13 +2,17 @@ import { apiClient } from "@/core/api/apiClient";
 import { getApiLanguage } from "@/core/utils/language";
 
 export const getCourseApi = async (params = {}) => {
-    const language = getApiLanguage(
-        localStorage.getItem("language") || "fa"
-    )
+
+    const { lang = "fa" ,  ...queryParams } = params
+
+    const language = getApiLanguage(lang)
+
+      console.log("params lang:", lang);
+      console.log("converted language:", language);
 
     const response = await apiClient.get("/courses", {
         params: {
-            ...params,
+            ...queryParams,
             lang: language
         }
     })
@@ -16,10 +20,8 @@ export const getCourseApi = async (params = {}) => {
     return response.data
 }
 
-export const getCourseByIdApi = async (courseId) => {
-    const language = getApiLanguage(
-        localStorage.getItem("language") || "fa"
-    )
+export const getCourseByIdApi = async (courseId , lang = "fa") => {
+    const language = getApiLanguage(lang)
 
     const response = await apiClient.get(
         `/courses/${courseId}`,

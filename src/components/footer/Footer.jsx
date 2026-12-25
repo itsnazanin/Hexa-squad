@@ -1,4 +1,4 @@
-
+import { useTranslation } from 'react-i18next'
 import hexa from '../../assets/images/hexa.png'
 import copyRight from '../../assets/images/copyright.svg'
 import Linkedin from '../../assets/icons/Linkedin'
@@ -8,6 +8,8 @@ import Facebook from '../../assets/icons/Facebook'
 import Instagram from '../../assets/icons/Instagram'
 
 const Footer = () => {
+  const { t } = useTranslation()
+
   return (
     <footer className="w-full bg-[#252641] px-4 py-10 sm:px-6 sm:py-12 lg:px-10 lg:py-14">
 
@@ -25,12 +27,12 @@ const Footer = () => {
             />
 
             <h2 className="text-xl font-bold sm:text-2xl">
-              هگزا اسکواد
+              {t("footer.logo")}
             </h2>
           </div>
 
           <p className="w-full max-w-2xl text-sm font-light leading-7 sm:text-base lg:text-xl">
-            هدف ما سهولت دسترسی و دریافت خدمات از همه ی نقاط کشور با کمترین تعرفه و بدون نیاز به مراجعه حضوری در کل فرایند ثبت
+            {t("footer.description")}
           </p>
 
         </div>
@@ -39,7 +41,7 @@ const Footer = () => {
         <div className="flex w-full flex-col items-center gap-4 text-white">
 
           <p className="text-center text-sm font-light sm:text-base">
-            برای دریافت اخبار از طریق ایمیل ثبت نام کنید
+            {t("footer.text")}
           </p>
 
           <div className="flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:items-center">
@@ -54,7 +56,7 @@ const Footer = () => {
               type="button"
               className="h-12 shrink-0 rounded-full bg-[#2196F3] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1976D2] sm:h-14 sm:px-8"
             >
-              خبرم کن!
+              {t("footer.tellMe")}
             </button>
 
           </div>
@@ -64,15 +66,15 @@ const Footer = () => {
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 pt-2 text-center text-sm font-light text-white opacity-60 sm:gap-x-8 sm:text-base">
 
           <p className="cursor-pointer border-l pl-5 sm:pl-8">
-            دوره های آموزشی
+            {t("footer.courses")}
           </p>
 
           <p className="cursor-pointer">
-            درباره ما
+            {t("footer.aboutUs")}
           </p>
 
           <p className="cursor-pointer border-r pr-5 sm:pr-8">
-            قوانین و مقررات
+            {t("footer.rules")}
           </p>
 
         </div>
@@ -92,7 +94,7 @@ const Footer = () => {
           />
 
           <p>
-            تمام حقوق مادی و معنوی این مجموعه متعلق به HexaSquad.ir میباشد
+           {t("footer.copyRight")}
           </p>
 
         </div>

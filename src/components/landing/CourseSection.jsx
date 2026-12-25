@@ -7,12 +7,18 @@ import calendarIcon from '../../assets/images/calendar.svg';
 import { useCourses } from '@/features/courses/useCourses';
 import LikeButton from '../LikeButton';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const CourseSection = () => {
 
+  const { t , i18n } = useTranslation()
+
+  const currentLanguage = i18n.resolvedLanguage || "fa"
+
   const { data, isLoading, isError } = useCourses({
     page: 1,
-    limit: 12
+    limit: 12, 
+    lang: currentLanguage
   });
 
   if (isLoading) return <p className='text-center py-10'>در حال بارگذاری...</p>;
@@ -28,7 +34,7 @@ const CourseSection = () => {
         {/* Title */}
         <div className='flex items-center flex-col'>
           <h2 className="text-[#263238] text-xl sm:text-2xl font-extrabold">
-            دوره های آموزشی
+            {t("courses.sectionTitle")}
           </h2>
 
           <img
@@ -68,17 +74,19 @@ const CourseSection = () => {
 
                   <div className='flex justify-center items-center gap-1'>
                     <img className='w-3 h-3' src={noteIcon} alt="note icon" />
-                    <p>{`${course.studentCount} درس`}</p>
+                    <p>{`${course.studentCount} ${t("courses.lesson")}`}</p>
                   </div>
 
                   <div className='flex justify-center items-center gap-1'>
                     <img className='w-3 h-3' src={clockIcon} alt="clock icon" />
-                    <p>{`${course.courseTime} ساعت`}</p>
+                    <p>{`${course.courseTime} ${t("courses.hour")}`}</p>
                   </div>
 
                   <div className='flex justify-center items-center gap-1'>
                     <img className='w-3 h-3' src={calendarIcon} alt="calendar icon" />
-                    <p>{new Date(course.startDate).toLocaleDateString("fa-IR")}</p>
+                    <p>{new Date(course.startDate).toLocaleDateString(
+                      currentLanguage === "fa" ? "fa-IR" : "en-US"
+                    )}</p>
                   </div>
 
                 </div>
@@ -87,11 +95,11 @@ const CourseSection = () => {
                 <div className='flex justify-between items-center gap-2 pt-3 px-1 text-[#263238] text-[11px] sm:text-xs'>
 
                   <p className='font-semibold truncate'>
-                    {`مدرس: ${course.teacher?.name}`}
+                    {`${t("courses.teacher")} : ${course.teacher?.name}`}
                   </p>
 
                   <p className='whitespace-nowrap'>
-                    {`${course.studentCount} دانشجو`}
+                    {`${course.studentCount} ${t("courses.student")}`}
                   </p>
 
                 </div>
@@ -103,7 +111,9 @@ const CourseSection = () => {
 
                   <div className='flex items-center gap-1 sm:gap-2 text-[#263238] whitespace-nowrap'>
                     <span className='text-[#2196F3] font-bold text-base sm:text-lg'>
-                      {course.price?.toLocaleString("fa-IR")}
+                      {course.price?.toLocaleString(
+                        currentLanguage === "fa" ? "fa-IR" : "en-US"
+                      )}
                     </span>
 
                     <p className='text-xs sm:text-sm'>
@@ -124,7 +134,7 @@ const CourseSection = () => {
         {/* View All */}
         <Link to="/courses" className='no-underline'>
           <button className='py-3 px-5 sm:px-6 rounded-full bg-[#2196F3] text-white font-semibold cursor-pointer text-sm sm:text-base'>
-            مشاهده همه
+            {t("courses.viewAll")}
           </button>
         </Link>
 
