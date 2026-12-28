@@ -1,10 +1,13 @@
-
+import { useTranslation } from 'react-i18next'
 import blogImg from '@/assets/images/objects.png'
 import dotImg from '@/assets/images/Dot.png'
 import dotsImg from '@/assets/images/dots.png'
 import circleImg from '@/assets/images/circle.png'
 
 const BlogsTopSection = () => {
+
+  const { t } = useTranslation()
+
   return (
     <section className="w-full min-w-0 overflow-hidden">
       <div className="w-full min-w-0 flex flex-col lg:flex-row items-center lg:items-stretch">
@@ -21,13 +24,11 @@ const BlogsTopSection = () => {
           <div
             className="relative z-20 items-center w-full pr-5 pl-5 sm:pr-10 sm:pl-8 lg:pr-0 lg:pl-0 pt-16 sm:pt-20 lg:pt-0 lg:absolute lg:top-[220px] lg:right-[80px] lg:w-[80%] flex flex-col gap-4 sm:gap-5">
             <h1 className="text-[#263238] text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-relaxed">
-              اخبار و مقالات هگزا اسکواد
+              {t("blogs.topSection.title")}
             </h1>
 
             <p className="text-[#455A64] text-center text-sm sm:text-base leading-7 max-w-2xl">
-              آموزش برنامه نویسی یکی از دوره‌های محبوب در حوزه فناوری اطلاعات است.
-              برنامه نویسی مهارتی است که به افراد امکان می‌دهد تا نرم‌افزارهای
-              کامپیوتری را ایجاد و توسعه دهند.
+              {t("blogs.topSection.description")}
             </p>
           </div>
 

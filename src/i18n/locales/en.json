@@ -58,7 +58,12 @@
           "apply": "Apply filters"
         },
         "freeType": "Free",
-        "paidType": "Paid"
+        "paidType": "Paid",
+        "heroSection": {
+            "subHeading": "It matters who you learn from !!",
+            "title": "Learn programming with the best",
+            "description": "Programming training is one of the popular courses in the field of information technology. Programming is a skill that enables individuals to create and develop computer software."
+        }
   },
 
    "categories": {
@@ -87,14 +92,23 @@
         "loading": "Loading...",
         "error": "Failed to load instructors",
         "previous": "Previous slide",
-        "next": "Next slide"
+        "next": "Next slide",
+        "topSection": {
+            "subHeading": "our teachers",
+            "title": "Hexa Squad’s Professional Instructors",
+            "description": "Learning alongside the best instructors and experts in the field of programming"
+        }
     },
 
     "blogs": {
         "title": "News and Articles",
         "loading":"Loading...",
         "visit": "visit",
-        "viewAll": "View All"
+        "viewAll": "View All",
+        "topSection": {
+            "title": "Hexa Squad News and Articles",
+            "description": "Programming training is one of the popular courses in the field of information technology. Programming is a skill that enables individuals to create and develop computer software."
+        }
     },
 
         "footer": {
