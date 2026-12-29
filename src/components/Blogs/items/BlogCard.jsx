@@ -1,9 +1,11 @@
-
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import eye from '@/assets/images/eye.png'
-import calendar from '@/assets/images/NewCalendar.png'
 
-const BlogCard = ({ id, image, title, description, date, viewCount }) => {
+const BlogCard = ({ id, image, title, description, viewCount }) => {
+
+  const { t } = useTranslation()
+
   return (
     <div className="w-full min-w-0 bg-white shadow-md rounded-2xl sm:rounded-[24px] p-3 sm:p-4 flex flex-col gap-3">
 
@@ -29,12 +31,7 @@ const BlogCard = ({ id, image, title, description, date, viewCount }) => {
 
         <span className="flex items-center gap-2 py-2 px-1 sm:px-2">
           <img className="w-4 h-4 sm:w-5 sm:h-5 object-contain" src={eye} alt="view count" />
-          <span>{viewCount} بازدید</span>
-        </span>
-
-        <span className="flex items-center gap-2 py-2 px-1 sm:px-2">
-          <img className="w-4 h-4 sm:w-5 sm:h-5 object-contain" src={calendar} alt="calendar" />
-          <span>{date}</span>
+          <span>{viewCount} {t("blogs.visit")}</span>
         </span>
 
       </div>

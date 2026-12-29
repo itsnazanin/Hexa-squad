@@ -8,8 +8,13 @@ import BlogsPagination from "@/components/Blogs/features/BlogsPagination";
 
 import { useBlogs } from "@/features/blogs/hooks/useBlogs";
 import useDebounce from "@/features/blogs/hooks/useDebounce";
+import { useTranslation } from "react-i18next";
 
 const BlogBottomSection = () => {
+
+  const { i18n } = useTranslation() 
+  const currentLanguage = i18n.resolvedLanguage || "fa"
+
   const [pageNumber, setPageNumber] = useState(1);
   const [search, setSearch] = useState("");
 
@@ -28,6 +33,7 @@ const BlogBottomSection = () => {
     search: debouncedSearch || undefined,
     sortBy: sortBy || undefined,
     sortOrder: sortOrder || undefined,
+    lang : currentLanguage
   });
 
   const blogs = data?.result?.blogs ?? [];

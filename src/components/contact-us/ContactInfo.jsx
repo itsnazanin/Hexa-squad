@@ -1,32 +1,35 @@
-
+import { useTranslation } from "react-i18next";
 import { Headphones, Mail, MapPin, Phone, Send } from "lucide-react";
 import supportImg from "@/assets/images/supportImg.png";
 
 function ContactInfo() {
+
+  const { t } = useTranslation()
+
   const Carditems = [
     {
       id: 1,
-      title: "شماره تماس",
+      title: t("contactUs.phone"),
       icon: <Phone color="#2196F3" />,
-      description: "09117184359",
+      description: t("contactUs.number"),
     },
     {
       id: 2,
-      title: "آدرس ما",
+      title: t("contactUs.address"),
       icon: <MapPin color="#2196F3" />,
-      description: "تهران، خیابان آزادی، پلاک 63",
+      description: t("contactUs.ourAddress"),
     },
     {
       id: 3,
-      title: "ایمیل ما",
+      title: t("contactUs.email"),
       icon: <Mail color="#2196F3" />,
-      description: "support@hexasquad.ir",
+      description: t("contactUs.ourEmail"),
     },
     {
       id: 4,
-      title: "پشتیبانی",
+      title: t("contactUs.support"),
       icon: <Headphones color="#2196F3" />,
-      description: "پاسخگویی در همه روز های هفته",
+      description: t("contactUs.ourSupport"),
     },
   ];
 
@@ -71,15 +74,11 @@ function ContactInfo() {
 
           <div className="flex items-center flex-col w-full max-w-[400px] lg:relative lg:right-10 lg:bottom-9 px-2">
             <h2 className="flex flex-wrap justify-center text-xl sm:text-2xl font-semibold text-center">
-              بیاید با هم
-              <span className="text-[#2196F3] pr-1">
-                بسازیم!
-              </span>
+             {t("contactUs.supportTitle")}
             </h2>
 
             <p className="text-[#263238] text-sm w-full sm:w-[85%] mt-2 text-center leading-7">
-              ما در هگزا اسکواد به رشد شما در دنیای برنامه نویسی اهمیت می دهیم
-              و همیشه آماده ایم تا در مسیر یادگیری و پیشرفت همراهتان باشیم.
+             {t("contactUs.supportDescription")}
             </p>
           </div>
         </div>
@@ -93,35 +92,35 @@ function ContactInfo() {
             <div className="flex items-center gap-2">
               <Send className="shrink-0" />
               <p className="font-bold text-lg">
-                ارسال پیام
+                {t("contactUs.sendText")}
               </p>
             </div>
 
             <p className="text-sm mt-2 mb-7 leading-6">
-              پیام خود را برای ما بنویسید، ما در سریع ترین زمان ممکن پاسخ می دهیم.
+              {t("contactUs.ultraDescription")}
             </p>
 
             <form className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <input
                 type="text"
-                placeholder="نام شما"
+                placeholder={t("contactUs.yourName")}
                 className="w-full min-w-0 rounded-xl border p-3 sm:p-4 outline-none focus:border-[#2196F3]"
               />
 
               <input
                 type="email"
-                placeholder="ایمیل شما"
+                placeholder={t("contactUs.yourEmail")}
                 className="w-full min-w-0 rounded-xl border p-3 sm:p-4 outline-none focus:border-[#2196F3]"
               />
 
               <select className="sm:col-span-2 w-full min-w-0 rounded-xl border p-3 sm:p-4 outline-none focus:border-[#2196F3]">
-                <option>موضوع پیام</option>
-                <option>پشتیبانی</option>
-                <option>همکاری</option>
+                <option>{t("contactUs.subject")}</option>
+                <option>{t("contactUs.support")}</option>
+                <option>{t("contactUs.collaboration")}</option>
               </select>
 
               <textarea
-                placeholder="پیام شما..."
+                placeholder={t("contactUs.message")}
                 rows={5}
                 className="sm:col-span-2 w-full min-w-0 rounded-xl border p-3 sm:p-4 resize-y outline-none focus:border-[#2196F3]"
               />
@@ -131,7 +130,7 @@ function ContactInfo() {
                   type="submit"
                   className="w-full sm:w-fit text-white rounded-2xl bg-[#2196F3] px-6 py-3 sm:py-4 hover:bg-[#1976D2] transition-colors"
                 >
-                  ارسال پیام
+                  {t("contactUs.message")}
                 </button>
               </div>
             </form>

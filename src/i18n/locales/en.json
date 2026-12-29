@@ -93,6 +93,10 @@
         "error": "Failed to load instructors",
         "previous": "Previous slide",
         "next": "Next slide",
+        "teacher": "Instructor",
+        "search": "search for Instructor name ...",
+        "course": "course",
+        "profile": "See Profile",
         "topSection": {
             "subHeading": "our teachers",
             "title": "Hexa Squad’s Professional Instructors",
@@ -105,10 +109,33 @@
         "loading":"Loading...",
         "visit": "visit",
         "viewAll": "View All",
+        "search": "What are you looking for?",
         "topSection": {
             "title": "Hexa Squad News and Articles",
             "description": "Programming training is one of the popular courses in the field of information technology. Programming is a skill that enables individuals to create and develop computer software."
         }
+    },
+
+    "contactUs": {
+        "text": "contact with us !",
+        "description": "If you have any questions, we are here to help you.",
+        "phone": "Phone",
+        "number": "09117184359",
+        "address": "Address",
+        "ourAddress": "Tehran, Azadi Street, No. 63",
+        "email": "Our Email",
+        "ourEmail": "support@hexasquad.ir",
+        "support": "Support",
+        "ourSupport": "Available every day of the week",
+        "supportTitle": "Let’s build it together!",
+        "supportDescription": "At Hexa Squad, we care about your growth in the world of programming, and we are always ready to support you on your journey of learning and progress.",
+        "sendText": "send message",
+        "ultraDescription": "Write your message to us; we will respond as quickly as possible.",
+        "collaboration": "Collaboration",
+        "yourName": "your name",
+        "yourEmail": "your email",
+        "subject": "subject",
+        "message": "Send Message"
     },
 
         "footer": {

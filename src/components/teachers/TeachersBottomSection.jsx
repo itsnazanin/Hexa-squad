@@ -8,14 +8,19 @@ import { useNavigate } from "react-router-dom"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext } from "@/components/ui/pagination"
 import { useTeachers } from "@/features/teachers/useTeachers"
 import { useCategories } from "@/features/category/useCategories"
+import { useTranslation } from "react-i18next"
 
 const ITEMS_PER_PAGE = 8
 
 function TeachersBottomSection() {
+
     const [search, setSearch] = useState("")
     const [debouncedSearch, setDebouncedSearch] = useState("")
     const [currentPage, setCurrentPage] = useState(1)
     const [selectedCategoryId, setSelectedCategoryId] = useState(null)
+
+    const { t , i18n } = useTranslation()
+    const currentLanguage = i18n.resolvedLanguage || "fa"
 
     const navigate = useNavigate()
 
@@ -41,7 +46,7 @@ function TeachersBottomSection() {
         isFetching: teachersFetching,
         isError: teachersError,
     } = useTeachers({
-        lang: "FA",
+        lang: currentLanguage,
         search: debouncedSearch,
         categoryId: selectedCategoryId ?? undefined,
     })
@@ -84,7 +89,7 @@ function TeachersBottomSection() {
                         }}
                         className="h-12 w-full rounded-full bg-white px-5 pl-12 text-sm shadow-md outline-none transition-shadow focus:ring-2 focus:ring-blue-300 sm:h-14 sm:px-6 sm:pl-14 sm:text-base"
                         type="text"
-                        placeholder="جستجوی نام استاد..."
+                        placeholder={t("teachers.search")}
                     />
 
                     <Search
@@ -183,13 +188,13 @@ function TeachersBottomSection() {
                                     </h2>
 
                                     <span className="shrink-0 rounded-full bg-blue-100 px-3 py-1.5 text-xs font-semibold text-blue-500 sm:text-sm">
-                                        {teacher.coursesCount} دوره
+                                        {teacher.coursesCount} {t("teachers.course")}
                                     </span>
 
                                 </div>
 
                                 <p className="text-sm text-[#263238]">
-                                    مدرس
+                                    {t("teachers.teacher")}
                                 </p>
 
                                 <p className="line-clamp-3 break-words text-sm leading-6 text-[#3f515a] sm:text-base">
@@ -226,7 +231,7 @@ function TeachersBottomSection() {
                                         onClick={() => navigate(`/teachers/${teacher.id}`)}
                                         className="flex w-full items-center justify-center gap-2 rounded-full border border-blue-200 px-4 py-2.5 text-sm text-blue-500 transition-colors hover:bg-blue-100 sm:w-auto sm:text-base"
                                     >
-                                        مشاهده پروفایل
+                                        {t("teachers.profile")}
                                         <ArrowRight size={16} />
                                     </button>
 

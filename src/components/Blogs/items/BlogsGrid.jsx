@@ -1,4 +1,3 @@
-import { formatDate } from '@/core/utils/formatDate';
 import BlogCard from '@/components/Blogs/items/BlogCard';
 
 const BlogsGrid = ({ data = [], isError, isLoading }) => {
@@ -35,7 +34,6 @@ const BlogsGrid = ({ data = [], isError, isLoading }) => {
             image={item.coverImage}
             title={item.title}
             description={item.shortDescription}
-            date={formatDate(item.createdAt)}
             viewCount={item.viewCount}
           />
         </div>
