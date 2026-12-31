@@ -7,7 +7,7 @@ import Landing from "@/pages/home/Landing";
 import Courses from "@/pages/course/Courses";
 import Blogs from "@/pages/blog/Blogs";
 import CourseDetail from "@/pages/course/CourseDetail";
-import BlogDetail from "@/pages/blog/BlogDetail";
+import BlogDetail from "@/pages/blog/BlogDetailPage";
 import CartPage from "@/pages/shoppingCart/CartPage";
 import GuestCheckoutPage from "@/pages/shoppingCart/GuestCheckoutPage";
 import GuestPaymentPage from "@/pages/shoppingCart/GuestPaymentPage";

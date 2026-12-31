@@ -1,19 +1,15 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-function AvatarUploadModal({
-  isOpen,
-  onClose,
-  onUpload,
-  loading
-}) {
+function AvatarUploadModal({ isOpen, onClose, onUpload, loading }) {
+  const { t } = useTranslation();
+
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
 
-
   const preview = useMemo(() => {
     if (!file) return "";
-
     return URL.createObjectURL(file);
   }, [file]);
 
@@ -32,15 +28,13 @@ function AvatarUploadModal({
 
     if (!selectedFile) return;
 
-
     if (!selectedFile.type.startsWith("image/")) {
-      setError("لطفاً یک فایل تصویری انتخاب کنید.");
+      setError(t("profile.avatar.invalidImage"));
       return;
     }
 
-
     if (selectedFile.size > 5 * 1024 * 1024) {
-      setError("حجم عکس نباید بیشتر از ۵ مگابایت باشد.");
+      setError(t("profile.avatar.maxSize"));
       return;
     }
 
@@ -50,13 +44,11 @@ function AvatarUploadModal({
 
   const handleConfirm = async () => {
     if (!file) {
-      setError("ابتدا یک عکس انتخاب کنید.");
+      setError(t("profile.avatar.selectFirst"));
       return;
     }
 
-    
-      await onUpload(file);
-
+    await onUpload(file);
   };
 
   return (
@@ -64,29 +56,27 @@ function AvatarUploadModal({
       <div className="bg-white w-full max-w-md rounded-2xl p-6">
 
         <h3 className="text-lg font-bold text-center mb-6">
-          تغییر عکس پروفایل
+          {t("profile.avatar.title")}
         </h3>
 
         <div className="flex flex-col items-center gap-5">
-
 
           <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-100">
             {preview ? (
               <img
                 src={preview}
-                alt="پیش‌نمایش عکس"
+                alt={t("profile.avatar.previewAlt")}
                 className="w-full h-full object-cover"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
-                عکس انتخاب نشده
+                {t("profile.avatar.noImage")}
               </div>
             )}
           </div>
 
-
           <label className="cursor-pointer bg-blue-50 text-blue-600 px-5 py-3 rounded-xl">
-            انتخاب عکس
+            {t("profile.avatar.chooseImage")}
 
             <input
               type="file"
@@ -96,15 +86,12 @@ function AvatarUploadModal({
             />
           </label>
 
-
           {error && (
             <p className="text-sm text-red-500 text-center">
               {error}
             </p>
           )}
-
         </div>
-
 
         <div className="flex gap-3 mt-8">
 
@@ -114,7 +101,7 @@ function AvatarUploadModal({
             disabled={loading}
             className="flex-1 border rounded-xl py-3 disabled:opacity-50"
           >
-            انصراف
+            {t("profile.avatar.cancel")}
           </button>
 
           <button
@@ -123,14 +110,15 @@ function AvatarUploadModal({
             disabled={!file || loading}
             className="flex-1 bg-[#2196F3] text-white rounded-xl py-3 disabled:opacity-50"
           >
-            {loading ? "در حال آپلود..." : "تأیید"}
+            {loading
+              ? t("profile.avatar.uploading")
+              : t("profile.avatar.confirm")}
           </button>
 
         </div>
-
       </div>
     </div>
   );
 }
 
-export default AvatarUploadModal;
+export default AvatarUploadModal

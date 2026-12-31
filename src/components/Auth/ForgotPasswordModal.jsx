@@ -1,11 +1,7 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+
+import { useTranslation } from "react-i18next";
+
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 function ForgotPasswordModal({
   open,
@@ -16,14 +12,23 @@ function ForgotPasswordModal({
   isLoading,
   error,
 }) {
+  const { t, i18n } = useTranslation();
+
+  const isFa = i18n.resolvedLanguage === "fa";
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent dir="rtl" className="sm:max-w-md">
+      <DialogContent
+        dir={isFa ? "rtl" : "ltr"}
+        className="sm:max-w-md"
+      >
         <DialogHeader>
-          <DialogTitle className="text-center">ورود با کد تایید</DialogTitle>
+          <DialogTitle className="text-center">
+            {t("common.forgetPassword.title")}
+          </DialogTitle>
+
           <DialogDescription className="text-center pt-4">
-            شماره موبایلی که با آن در سایت ثبت‌نام کرده‌اید را وارد کنید.
-            کد تأیید برای شما ارسال می‌شود.
+            {t("common.forgetPassword.description")}
           </DialogDescription>
         </DialogHeader>
 
@@ -38,7 +43,7 @@ function ForgotPasswordModal({
             type="tel"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
-            placeholder="شماره موبایل"
+            placeholder={t("common.forgetPassword.phonePlaceholder")}
             autoComplete="tel"
             required
             className="w-full rounded-full border border-[#CFD8DC] bg-white px-5 py-4 outline-[#2196F3]"
@@ -50,14 +55,14 @@ function ForgotPasswordModal({
             </p>
           )}
 
-          <DialogFooter className="flex gap-6 w-full justify-center text-center ml-[55px]">
+          <DialogFooter className="flex gap-5 items-center w-full justify-center text-center">
             <button
               type="button"
               onClick={() => onOpenChange(false)}
               className="rounded-full border px-5 py-3"
               disabled={isLoading}
             >
-              انصراف
+              {t("common.forgetPassword.cancel")}
             </button>
 
             <button
@@ -65,7 +70,9 @@ function ForgotPasswordModal({
               disabled={isLoading}
               className="rounded-full bg-[#2196F3] px-5 py-3 text-white disabled:opacity-50"
             >
-              {isLoading ? "در حال ارسال..." : "ارسال کد تأیید"}
+              {isLoading
+                ? t("common.forgetPassword.loading")
+                : t("common.forgetPassword.submit")}
             </button>
           </DialogFooter>
         </form>
@@ -74,4 +81,4 @@ function ForgotPasswordModal({
   );
 }
 
-export default ForgotPasswordModal;
+export default ForgotPasswordModal

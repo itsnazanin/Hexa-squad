@@ -38,7 +38,7 @@ const Navbar = () => {
           />
 
           <p className="m-0">
-            هگزا اسکواد
+           {t("common.hexaSquad")}
           </p>
         </NavLink>
 

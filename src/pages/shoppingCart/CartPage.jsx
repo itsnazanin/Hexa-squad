@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from "react-router-dom";
-import { Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
+import { Trash2, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import {
   useCart,
@@ -10,14 +11,21 @@ import {
 
 import { useAuth } from "@/components/Auth/AuthContext";
 
-const formatPrice = (price) => {
-  return new Intl.NumberFormat("fa-IR").format(price);
+const formatPrice = (price, locale) => {
+  return new Intl.NumberFormat(locale).format(price);
 };
 
 const CartPage = () => {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
 
   const { isAuthenticated } = useAuth();
+
+  const isRTL = i18n.dir() === "rtl";
+  const currentLanguage = i18n.resolvedLanguage?.toLowerCase().startsWith("fa")
+    ? "FA"
+    : "EN";
+  const locale = isRTL ? "fa-IR" : "en-US";
 
   const { data, isLoading, isError } = useCart();
   const removeMutation = useRemoveFromCart();
@@ -32,17 +40,16 @@ const CartPage = () => {
   );
 
   const handleCheckout = () => {
-  if (!isAuthenticated) {
-    navigate("/guest-checkout");
-    return;
-  }
+    if (!isAuthenticated) {
+      navigate("/guest-checkout");
+      return;
+    }
 
-  checkoutMutation.mutate(undefined, {
-    onSuccess: (data) => {
-      const orderId = data.cart.id;
-
-      navigate(`/payment/${orderId}`);
-        },
+    checkoutMutation.mutate(undefined, {
+      onSuccess: (data) => {
+        const orderId = data.cart.id;
+        navigate(`/payment/${orderId}`);
+      },
     });
   };
 
@@ -52,31 +59,40 @@ const CartPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex justify-center items-center">
-        در حال دریافت سبد خرید...
+      <div
+        dir={isRTL ? "rtl" : "ltr"}
+        className="min-h-screen flex justify-center items-center"
+      >
+        {t("cart.loading")}
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="min-h-screen flex justify-center items-center">
-        دریافت اطلاعات سبد خرید با خطا مواجه شد.
+      <div
+        dir={isRTL ? "rtl" : "ltr"}
+        className="min-h-screen flex justify-center items-center"
+      >
+        {t("cart.error")}
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F7F9FC] pt-32 pb-20 px-4">
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#F7F9FC] pt-32 pb-20 px-4"
+    >
       <div className="max-w-[1100px] mx-auto">
 
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-[#263238]">
-            سبد خرید من
+            {t("cart.title")}
           </h1>
 
           <p className="text-sm text-gray-500 mt-2">
-            دوره‌های انتخاب‌شده خود را بررسی کنید.
+            {t("cart.description")}
           </p>
         </div>
 
@@ -87,18 +103,18 @@ const CartPage = () => {
             </div>
 
             <h2 className="text-xl font-bold text-[#263238]">
-              سبد خرید شما خالی است
+              {t("cart.emptyTitle")}
             </h2>
 
             <p className="text-gray-500 mt-3 mb-6">
-              هنوز دوره‌ای به سبد خرید خود اضافه نکرده‌اید.
+              {t("cart.emptyDescription")}
             </p>
 
             <Link
               to="/courses"
               className="bg-[#2196F3] text-white px-7 py-3 rounded-full no-underline"
             >
-              مشاهده دوره‌ها
+              {t("cart.browseCourses")}
             </Link>
           </div>
         ) : (
@@ -108,10 +124,16 @@ const CartPage = () => {
 
               {items.map((item) => {
                 const course = item.course;
-                const translation = course.translations?.[0];
+
+                const translation =
+                  course.translations?.find(
+                    (item) => item.language === currentLanguage
+                  ) || course.translations?.[0];
 
                 const courseTitle =
-                  translation?.title || course.title || "عنوان دوره";
+                  translation?.title ||
+                  course.title ||
+                  t("cart.defaultCourseTitle");
 
                 const courseDescription =
                   translation?.shortDescription ||
@@ -119,12 +141,14 @@ const CartPage = () => {
                   "";
 
                 const teacherTranslation =
-                  course.teacher?.translations?.[0];
+                  course.teacher?.translations?.find(
+                    (item) => item.language === currentLanguage
+                  ) || course.teacher?.translations?.[0];
 
                 const teacherName =
                   teacherTranslation?.name ||
                   course.teacher?.name ||
-                  "مدرس دوره";
+                  t("cart.defaultTeacher");
 
                 const teacherAvatar = course.teacher?.avatar;
 
@@ -163,7 +187,7 @@ const CartPage = () => {
                           )}
 
                           <div className="text-[12px] text-gray-400">
-                            <p>مدرس دوره</p>
+                            <p>{t("cart.courseTeacher")}</p>
                             <p className="text-[12px] font-semibold text-[#263238]">
                               {teacherName}
                             </p>
@@ -173,7 +197,7 @@ const CartPage = () => {
 
                       <div className="flex justify-between items-center mt-5">
                         <span className="font-bold text-[#2196F3]">
-                          {formatPrice(item.price)} تومان
+                          {formatPrice(item.price, locale)} {t("cart.currency")}
                         </span>
 
                         <button
@@ -182,7 +206,7 @@ const CartPage = () => {
                           className="flex items-center gap-2 text-red-500 text-sm hover:text-red-700 disabled:opacity-50"
                         >
                           <Trash2 size={16} />
-                          حذف دوره
+                          {t("cart.removeCourse")}
                         </button>
                       </div>
                     </div>
@@ -193,26 +217,30 @@ const CartPage = () => {
 
             <div className="bg-white rounded-2xl p-6 shadow-sm h-fit">
               <h2 className="font-bold text-lg text-[#263238] mb-6">
-                خلاصه سفارش
+                {t("cart.orderSummary")}
               </h2>
 
               <div className="flex justify-between text-sm text-gray-500 mb-4">
-                <span>تعداد دوره‌ها</span>
-                <span>{formatPrice(items.length)} دوره</span>
+                <span>{t("cart.courseCount")}</span>
+                <span>
+                  {formatPrice(items.length, locale)} {t("cart.courseUnit")}
+                </span>
               </div>
 
               <div className="flex justify-between text-sm text-gray-500 mb-5">
-                <span>مبلغ کل</span>
-                <span>{formatPrice(totalPrice)} تومان</span>
+                <span>{t("cart.totalPrice")}</span>
+                <span>
+                  {formatPrice(totalPrice, locale)} {t("cart.currency")}
+                </span>
               </div>
 
               <div className="border-t border-gray-100 pt-5 flex justify-between items-center">
                 <span className="font-bold text-[#263238]">
-                  مبلغ قابل پرداخت
+                  {t("cart.payableAmount")}
                 </span>
 
                 <span className="font-bold text-[#2196F3] text-lg">
-                  {formatPrice(totalPrice)} تومان
+                  {formatPrice(totalPrice, locale)} {t("cart.currency")}
                 </span>
               </div>
 
@@ -225,19 +253,19 @@ const CartPage = () => {
                 className="w-full mt-7 py-3 rounded-xl bg-[#2196F3] text-white font-bold hover:bg-[#1976D2] transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isAuthenticated && checkoutMutation.isPending
-                  ? "در حال بررسی سفارش..."
-                  : "بررسی و ادامه خرید"}
+                  ? t("cart.checkingOrder")
+                  : t("cart.checkout")}
               </button>
 
               {isAuthenticated && checkoutMutation.isSuccess && (
                 <p className="text-sm text-green-600 text-center mt-3">
-                  سفارش و قیمت دوره‌ها با موفقیت بررسی شدند.
+                  {t("cart.checkoutSuccess")}
                 </p>
               )}
 
               {isAuthenticated && checkoutMutation.isError && (
                 <p className="text-sm text-red-500 text-center mt-3">
-                  بررسی سفارش با خطا مواجه شد. لطفاً دوباره تلاش کنید.
+                  {t("cart.checkoutError")}
                 </p>
               )}
 
@@ -245,8 +273,8 @@ const CartPage = () => {
                 to="/courses"
                 className="flex justify-center items-center gap-2 text-sm text-[#2196F3] mt-5 no-underline"
               >
-                بازگشت به دوره‌ها
-                <ArrowLeft size={16} />
+                {t("cart.backToCourses")}
+                {isRTL ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
               </Link>
             </div>
           </div>
@@ -256,4 +284,4 @@ const CartPage = () => {
   );
 };
 
-export default CartPage;
+export default CartPage

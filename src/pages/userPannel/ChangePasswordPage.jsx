@@ -1,9 +1,12 @@
-
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { changePasswordApi } from "@/core/services/api/users.api";
 
 function ChangePasswordPage() {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.dir() === "rtl";
+
   const [formData, setFormData] = useState({
     currentPassword: "",
     newPassword: "",
@@ -43,12 +46,12 @@ function ChangePasswordPage() {
     setSuccess("");
 
     if (formData.newPassword.length < 8) {
-      setError("رمز عبور جدید باید حداقل ۸ کاراکتر باشد.");
+      setError(t("dashboard.changePassword.minLength"));
       return;
     }
 
     if (formData.newPassword !== formData.confirmPassword) {
-      setError("رمز عبور جدید با تکرار آن مطابقت ندارد.");
+      setError(t("dashboard.changePassword.passwordMismatch"));
       return;
     }
 
@@ -58,7 +61,7 @@ function ChangePasswordPage() {
       const result = await changePasswordApi(formData);
 
       setSuccess(
-        result.message || "رمز عبور با موفقیت تغییر کرد."
+        result.message || t("dashboard.changePassword.success")
       );
 
       setFormData({
@@ -71,7 +74,7 @@ function ChangePasswordPage() {
 
       setError(
         err.response?.data?.message ||
-        "تغییر رمز عبور با مشکل مواجه شد."
+        t("dashboard.changePassword.error")
       );
     } finally {
       setLoading(false);
@@ -81,38 +84,41 @@ function ChangePasswordPage() {
   const passwordFields = [
     {
       name: "currentPassword",
-      label: "رمز عبور فعلی",
-      placeholder: "رمز عبور فعلی خود را وارد کنید"
+      label: t("dashboard.changePassword.currentPassword"),
+      placeholder: t("dashboard.changePassword.currentPlaceholder")
     },
     {
       name: "newPassword",
-      label: "رمز عبور جدید",
-      placeholder: "رمز عبور جدید را وارد کنید"
+      label: t("dashboard.changePassword.newPassword"),
+      placeholder: t("dashboard.changePassword.newPlaceholder")
     },
     {
       name: "confirmPassword",
-      label: "تکرار رمز عبور جدید",
-      placeholder: "رمز عبور جدید را مجدداً وارد کنید"
+      label: t("dashboard.changePassword.confirmPassword"),
+      placeholder: t("dashboard.changePassword.confirmPlaceholder")
     }
   ];
 
   return (
-    <section className="w-full flex flex-col items-center px-4 sm:px-6 mt-12 sm:mt-16 lg:mt-[120px] gap-6 sm:gap-8">
-
+    <section
+      dir={isRTL ? "rtl" : "ltr"}
+      className="w-full flex flex-col items-center px-4 sm:px-6 mt-12 sm:mt-16 lg:mt-[120px] gap-6 sm:gap-8"
+    >
       <div className="flex items-center gap-2">
         <LockKeyhole className="text-[#2096f3]" size={22} />
-        <h2 className="font-bold text-xl">تغییر رمز عبور</h2>
+        <h2 className="font-bold text-xl">
+          {t("dashboard.changePassword.title")}
+        </h2>
       </div>
 
       <p className="text-gray-500 text-sm text-center leading-7">
-        برای حفظ امنیت حساب کاربری خود، رمز عبورتان را به‌روزرسانی کنید.
+        {t("dashboard.changePassword.description")}
       </p>
 
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-6xl flex flex-col gap-7 mt-4"
       >
-
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-7">
           {passwordFields.map((field) => (
             <div
@@ -140,17 +146,21 @@ function ChangePasswordPage() {
                       : "new-password"
                   }
                   required
-                  className="border rounded-[16px] px-4 sm:px-6 py-3 w-full outline-none focus:border-[#2096f3] transition-colors text-sm sm:text-base pl-12"
+                  className={`border rounded-[16px] px-4 sm:px-6 py-3 w-full outline-none focus:border-[#2096f3] transition-colors text-sm sm:text-base ${
+                    isRTL ? "pr-12" : "pl-12"
+                  }`}
                 />
 
                 <button
                   type="button"
                   onClick={() => togglePassword(field.name)}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#2096f3]"
+                  className={`absolute ${
+                    isRTL ? "right-4" : "left-4"
+                  } top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#2096f3]`}
                   aria-label={
                     showPasswords[field.name]
-                      ? "مخفی کردن رمز عبور"
-                      : "نمایش رمز عبور"
+                      ? t("dashboard.changePassword.hidePassword")
+                      : t("dashboard.changePassword.showPassword")
                   }
                 >
                   {showPasswords[field.name] ? (
@@ -165,27 +175,28 @@ function ChangePasswordPage() {
         </div>
 
         {error && (
-          <p className="text-red-500 text-sm text-right">
+          <p className={`text-red-500 text-sm ${isRTL ? "text-right" : "text-left"}`}>
             {error}
           </p>
         )}
 
         {success && (
-          <p className="text-green-600 text-sm text-right">
+          <p className={`text-green-600 text-sm ${isRTL ? "text-right" : "text-left"}`}>
             {success}
           </p>
         )}
 
-        <div className="w-full flex justify-end mt-3">
+        <div className={`w-full flex ${isRTL ? "justify-start" : "justify-end"} mt-3`}>
           <button
             disabled={loading}
             className="bg-[#2096f3] hover:bg-[#1685dc] disabled:opacity-60 disabled:cursor-not-allowed w-full sm:w-fit px-10 sm:px-12 py-3 sm:py-4 text-white font-semibold rounded-[16px] transition-colors"
             type="submit"
           >
-            {loading ? "در حال تغییر رمز..." : "تغییر رمز عبور"}
+            {loading
+              ? t("dashboard.changePassword.loading")
+              : t("dashboard.changePassword.submit")}
           </button>
         </div>
-
       </form>
     </section>
   );

@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   LayoutDashboard,
@@ -26,7 +28,10 @@ import {
 
 function PannelSidebar() {
   const { logout } = useAuth();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+
+  const isRTL = i18n.dir() === "rtl";
 
   const [openLogoutDialog, setOpenLogoutDialog] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -58,7 +63,6 @@ function PannelSidebar() {
       {/* Sidebar / Mobile Header */}
       <aside className="flex w-full shrink-0 flex-col justify-between gap-4 bg-white px-4 py-4 md:h-dvh md:w-[240px] md:px-5 md:py-10 lg:w-[250px] lg:pl-5 lg:pr-8 lg:py-12">
         <div className="min-w-0">
-          {/* Profile - visible on mobile and desktop */}
           <UserInfo />
 
           {/* Desktop Navigation */}
@@ -75,7 +79,7 @@ function PannelSidebar() {
         >
           <LogOut className="shrink-0 text-red-500" size={20} />
           <span className="whitespace-nowrap text-sm text-red-500 lg:text-base">
-            خروج از حساب
+            {t("dashboard.sidebar.logout")}
           </span>
         </button>
       </aside>
@@ -90,7 +94,9 @@ function PannelSidebar() {
             onClick={() => setOpenMoreMenu(false)}
           >
             <LayoutDashboard size={22} />
-            <span className="text-[11px] font-medium">داشبورد</span>
+            <span className="text-[11px] font-medium">
+              {t("dashboard.sidebar.dashboard")}
+            </span>
           </NavLink>
 
           <NavLink
@@ -99,7 +105,9 @@ function PannelSidebar() {
             onClick={() => setOpenMoreMenu(false)}
           >
             <BookOpen size={22} />
-            <span className="text-[11px] font-medium">دوره‌های من</span>
+            <span className="text-[11px] font-medium">
+              {t("dashboard.sidebar.myCourses")}
+            </span>
           </NavLink>
 
           <NavLink
@@ -108,7 +116,9 @@ function PannelSidebar() {
             onClick={() => setOpenMoreMenu(false)}
           >
             <UserRound size={22} />
-            <span className="text-[11px] font-medium">پروفایل</span>
+            <span className="text-[11px] font-medium">
+              {t("dashboard.sidebar.profile")}
+            </span>
           </NavLink>
 
           <button
@@ -119,7 +129,9 @@ function PannelSidebar() {
             }`}
           >
             <MoreHorizontal size={22} />
-            <span className="text-[11px] font-medium">بیشتر</span>
+            <span className="text-[11px] font-medium">
+              {t("dashboard.sidebar.more")}
+            </span>
           </button>
 
           {/* More Menu */}
@@ -137,7 +149,7 @@ function PannelSidebar() {
                 }
               >
                 <KeyRound size={19} />
-                تغییر رمز عبور
+                {t("dashboard.sidebar.changePassword")}
               </NavLink>
 
               <button
@@ -149,7 +161,7 @@ function PannelSidebar() {
                 className="flex w-full items-center gap-3 rounded-xl p-3 text-sm text-red-500 transition-colors hover:bg-red-50"
               >
                 <LogOut size={19} />
-                خروج از حساب
+                {t("dashboard.sidebar.logout")}
               </button>
             </div>
           )}
@@ -164,15 +176,16 @@ function PannelSidebar() {
         }}
       >
         <DialogContent
-          dir="rtl"
+          dir={isRTL ? "rtl" : "ltr"}
           className="w-[calc(100%-24px)] rounded-2xl bg-white p-4 sm:w-full sm:max-w-[400px] sm:p-6"
         >
           <DialogHeader className="gap-2">
-            <DialogTitle className="text-right text-base font-bold text-[#263238] sm:text-lg">
-              خروج از حساب کاربری
+            <DialogTitle className={`${isRTL ? "text-right" : "text-left"} text-base font-bold text-[#263238] sm:text-lg`}>
+              {t("dashboard.sidebar.logoutTitle")}
             </DialogTitle>
-            <DialogDescription className="text-right text-xs leading-7 text-gray-500 sm:text-sm">
-              آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟
+
+            <DialogDescription className={`${isRTL ? "text-right" : "text-left"} text-xs leading-7 text-gray-500 sm:text-sm`}>
+              {t("dashboard.sidebar.logoutDescription")}
             </DialogDescription>
           </DialogHeader>
 
@@ -183,7 +196,7 @@ function PannelSidebar() {
               disabled={isLoggingOut}
               className="w-full rounded-xl border border-gray-200 px-6 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 disabled:opacity-50 sm:w-auto"
             >
-              انصراف
+              {t("dashboard.sidebar.cancel")}
             </button>
 
             <button
@@ -192,7 +205,9 @@ function PannelSidebar() {
               disabled={isLoggingOut}
               className="w-full rounded-xl bg-red-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-600 disabled:opacity-50 sm:w-auto"
             >
-              {isLoggingOut ? "در حال خروج..." : "بله، خارج می‌شوم"}
+              {isLoggingOut
+                ? t("dashboard.sidebar.loggingOut")
+                : t("dashboard.sidebar.confirmLogout")}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -201,4 +216,4 @@ function PannelSidebar() {
   );
 }
 
-export default PannelSidebar;
+export default PannelSidebar

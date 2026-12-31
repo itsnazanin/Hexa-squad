@@ -1,3 +1,4 @@
+
 import { useTranslation } from "react-i18next";
 import noteIcon from "../../../../assets/images/note.svg";
 import clockIcon from "../../../../assets/images/clock.svg";
@@ -7,8 +8,7 @@ import LikeButton from "../../../../components/LikeButton";
 import { Link } from "react-router-dom";
 
 const CourseCard = ({ course, layout }) => {
-
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   const isList = layout === "list";
 
@@ -17,7 +17,7 @@ const CourseCard = ({ course, layout }) => {
       className={`${
         isList
           ? "flex flex-col sm:flex-row gap-4 sm:gap-5 items-start sm:items-center"
-          : "flex flex-col gap-4"
+          : "flex flex-col"
       } w-full min-w-0 h-full bg-white rounded-3xl shadow-md p-4 sm:p-5`}
     >
       {/* Image */}
@@ -25,7 +25,7 @@ const CourseCard = ({ course, layout }) => {
         className={`${
           isList
             ? "w-full sm:w-32 sm:min-w-32"
-            : "w-full"
+            : "w-full shrink-0"
         } min-w-0`}
       >
         <Link to={`/courses/${course.id}`}>
@@ -42,13 +42,19 @@ const CourseCard = ({ course, layout }) => {
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 min-w-0 w-full">
+      <div
+        className={`flex flex-col flex-1 min-w-0 w-full ${
+          isList ? "" : "h-full"
+        }`}
+      >
         {/* Title */}
         <Link
           to={`/courses/${course.id}`}
-          className="min-w-0"
+          className={`min-w-0 ${
+            isList ? "" : "h-14 shrink-0 flex items-center"
+          }`}
         >
-          <h3 className="text-base sm:text-lg font-bold mb-2 break-words line-clamp-2">
+          <h3 className="text-base mt-3 sm:text-lg font-bold break-words line-clamp-2 leading-6">
             {course.title}
           </h3>
         </Link>
@@ -110,8 +116,6 @@ const CourseCard = ({ course, layout }) => {
                     {course.courseTime} {t("courses.hour")}
                   </span>
                 </span>
-
-               
               </div>
 
               {/* Price */}
@@ -120,15 +124,15 @@ const CourseCard = ({ course, layout }) => {
                   {course.price?.toLocaleString("fa-IR")}
                 </span>
                 <p className="text-[#263238] text-sm">
-                 {t("courses.price")}
+                  {t("courses.price")}
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          <div className="w-full min-w-0">
+          <div className="flex flex-col flex-1 min-h-0 w-full">
             {/* Course info */}
-            <div className="flex items-center justify-center gap-x-4 gap-y-3 mt-2 mb-3 py-2 px-4 w-full min-w-0 bg-[#ECEFF1] rounded-2xl text-[#263238] text-[14px]">
+            <div className="flex items-center justify-center gap-x-4 gap-y-3 mt-2 mb-3 py-2 px-4 h-12 shrink-0 w-full min-w-0 bg-[#ECEFF1] rounded-2xl text-[#263238] text-[14px]">
               {/* Lessons */}
               <div className="flex items-center gap-1">
                 <img
@@ -136,7 +140,9 @@ const CourseCard = ({ course, layout }) => {
                   src={noteIcon}
                   alt="note icon"
                 />
-                <p>{course.lessonCount} {t("courses.lesson")}</p>
+                <p>
+                  {course.lessonCount} {t("courses.lesson")}
+                </p>
               </div>
 
               {/* Duration */}
@@ -146,14 +152,14 @@ const CourseCard = ({ course, layout }) => {
                   src={clockIcon}
                   alt="clock icon"
                 />
-                <p>{course.courseTime} {t("courses.hour")}</p>
+                <p>
+                  {course.courseTime} {t("courses.hour")}
+                </p>
               </div>
-
-              
             </div>
 
             {/* Teacher + Students */}
-            <div className="flex flex-wrap justify-between gap-2 pt-3 px-1 items-center text-[#263238] text-xs">
+            <div className="flex flex-wrap justify-between gap-2 pt-3 px-1 min-h-12 shrink-0 items-center text-[#263238] text-xs">
               <p className="font-semibold break-words">
                 {t("courses.teacher")} : {course.teacher?.name}
               </p>
@@ -164,7 +170,7 @@ const CourseCard = ({ course, layout }) => {
             </div>
 
             {/* Price + Like */}
-            <div className="flex flex-wrap justify-between items-center gap-3 pt-4">
+            <div className="flex flex-wrap justify-between items-center gap-3 pt-4 mt-auto shrink-0">
               <LikeButton data={course} />
 
               <div className="flex items-center gap-1.5">
@@ -184,4 +190,4 @@ const CourseCard = ({ course, layout }) => {
   );
 };
 
-export default CourseCard;
+export default CourseCard

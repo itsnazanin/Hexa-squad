@@ -1,11 +1,21 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, ArrowLeft, GraduationCap } from "lucide-react";
+import { BookOpen, ArrowLeft, ArrowRight, GraduationCap } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { getMyCoursesApi } from "@/core/services/api/users.api";
 
 function MyCoursesPage() {
+  const { t, i18n } = useTranslation();
+
+  const isRTL = i18n.dir() === "rtl";
+  const currentLanguage = i18n.resolvedLanguage?.toLowerCase().startsWith("en")
+    ? "EN"
+    : "FA";
+
+  const BackArrow = isRTL ? ArrowLeft : ArrowRight;
+
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -30,34 +40,39 @@ function MyCoursesPage() {
         setCourses(courseList);
       } catch (err) {
         console.error("My courses error:", err);
-        setError("دریافت دوره‌های خریداری‌شده با مشکل مواجه شد.");
+        setError(t("dashboard.myCourses.fetchError"));
       } finally {
         setLoading(false);
       }
     };
 
     fetchMyCourses();
-  }, []);
+  }, [t]);
 
   return (
-    <section className="flex flex-col items-center w-full min-w-0 px-4 sm:px-6 mt-12 sm:mt-16 lg:mt-[100px] gap-6 sm:gap-8">
-
+    <section
+      dir={isRTL ? "rtl" : "ltr"}
+      className="flex flex-col items-center w-full min-w-0 px-4 sm:px-6 mt-12 sm:mt-16 lg:mt-[100px] gap-6 sm:gap-8"
+    >
       {/* Page Header */}
       <div className="flex flex-col items-center gap-3 text-center">
         <div className="flex items-center gap-2">
           <BookOpen className="text-[#2096f3]" size={23} />
-          <h2 className="font-bold text-xl">دوره‌های من</h2>
+
+          <h2 className="font-bold text-xl">
+            {t("dashboard.myCourses.title")}
+          </h2>
         </div>
 
         <p className="text-[#3e3e3e] text-sm sm:text-base leading-7">
-          در این قسمت می‌توانید دوره‌هایی که خریداری کرده‌اید را مشاهده کنید.
+          {t("dashboard.myCourses.description")}
         </p>
       </div>
 
       {/* Loading */}
       {loading && (
         <div className="w-full py-16 flex justify-center text-gray-500">
-          در حال دریافت دوره‌های شما...
+          {t("dashboard.myCourses.loading")}
         </div>
       )}
 
@@ -70,7 +85,7 @@ function MyCoursesPage() {
             onClick={() => window.location.reload()}
             className="text-blue-600 hover:text-blue-800 text-sm"
           >
-            تلاش مجدد
+            {t("dashboard.myCourses.retry")}
           </button>
         </div>
       )}
@@ -83,15 +98,15 @@ function MyCoursesPage() {
           </div>
 
           <p className="font-medium">
-            فعلاً دوره‌ای برای مشاهده وجود ندارد.
+            {t("dashboard.myCourses.empty")}
           </p>
 
           <Link
             to="/courses"
             className="flex items-center gap-2 text-purple-700 hover:text-purple-900 text-sm"
           >
-            مشاهده دوره‌ها
-            <ArrowLeft size={17} />
+            {t("dashboard.myCourses.browseCourses")}
+            <BackArrow size={17} />
           </Link>
         </div>
       )}
@@ -99,23 +114,24 @@ function MyCoursesPage() {
       {/* Courses Grid */}
       {!loading && !error && courses.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 w-full">
-
           {courses.map((item) => {
             const course = item.course || item;
 
             const translation =
               course.translations?.find(
-                (translation) => translation.language === "FA"
+                (translation) => translation.language === currentLanguage
               ) || course.translations?.[0];
 
-            const title = translation?.title || "دوره آموزشی";
+            const title =
+              translation?.title || t("dashboard.myCourses.defaultTitle");
+
             const description =
               translation?.shortDescription ||
-              "برای مشاهده جزئیات این دوره وارد صفحه آن شوید.";
+              t("dashboard.myCourses.defaultDescription");
 
             return (
               <article
-                key={item.id}
+                key={item.id || course.id}
                 className="border border-gray-200 rounded-2xl overflow-hidden bg-white flex flex-col hover:shadow-lg transition-shadow duration-300"
               >
                 {/* Course Image */}
@@ -135,7 +151,6 @@ function MyCoursesPage() {
 
                 {/* Course Content */}
                 <div className="p-4 sm:p-5 flex flex-col flex-1 gap-4">
-
                   <div className="flex-1">
                     <h3 className="font-bold text-base sm:text-lg line-clamp-1">
                       {title}
@@ -148,28 +163,25 @@ function MyCoursesPage() {
 
                   <div className="flex items-center justify-between border-t pt-4">
                     <span className="text-xs text-green-600 bg-green-50 px-3 py-2 rounded-full">
-                      خریداری شده
+                      {t("dashboard.myCourses.purchased")}
                     </span>
 
                     <Link
                       to={`/courses/${course.id}`}
                       className="flex items-center gap-2 text-[#2096f3] hover:text-purple-700 text-sm font-semibold transition-colors"
                     >
-                      مشاهده دوره
-                      <ArrowLeft size={17} />
+                      {t("dashboard.myCourses.viewCourse")}
+                      <BackArrow size={17} />
                     </Link>
                   </div>
-
                 </div>
               </article>
             );
           })}
-
         </div>
       )}
-
     </section>
   );
 }
 
-export default MyCoursesPage;
+export default MyCoursesPage

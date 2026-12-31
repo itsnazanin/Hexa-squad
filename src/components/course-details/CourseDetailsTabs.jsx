@@ -1,57 +1,87 @@
+
+import { useTranslation } from "react-i18next";
+
 import CoursePreview from "@/components/course-details/CoursePreview";
 import CourseComments from "@/components/course-details/comment/CourseComments";
 
 const tabs = [
-    { id: "description" , label: "توضیحات" },
-    { id: "preview" , label: "پیش نمایش ها"},
-    { id: "reviews" , label: "نظرات کاربران"}
-]
+  { id: "description", labelKey: "descriptionTab" },
+  { id: "preview", labelKey: "previewTab" },
+  { id: "reviews", labelKey: "reviewsTab" },
+];
 
-const CourseDetailsTabs = ({ id , description , sections , activeTab , setActiveTab , showCommentForm , onCloseCommentForm }) => {
+const CourseDetailsTabs = ({
+  id,
+  description,
+  sections,
+  activeTab,
+  setActiveTab,
+  showCommentForm,
+  onCloseCommentForm,
+}) => {
+  const { t, i18n } = useTranslation();
 
-    return (
-        <section dir="rtl" className="w-full rounded-2xl bg-white p-5 shadow-sm md:p-6">
-            <div className="flex items-center gap-6 border-b pb-4 border-gray-100">
+  const isRTL = (i18n.resolvedLanguage || "fa")
+    .toLowerCase()
+    .startsWith("fa");
 
-                {tabs.map((tab)=> {
-                    const isActive = activeTab === tab.id
-                    return(
-                        <button key={tab.id} onClick={()=> setActiveTab(tab.id)} className={`relative -mb-px whitespace-nowrap pb-4 text-sm transition-colors
-                         ${isActive ? "font-semibold text-[#2196F3]" : "text-[#607D8B] hover:text-[#263238]"}`}>
-                            {tab.label}
+  return (
+    <section
+      dir={isRTL ? "rtl" : "ltr"}
+      className="w-full rounded-2xl bg-white p-5 shadow-sm md:p-6"
+    >
+      {/* Tabs Header */}
+      <div className="flex items-center gap-6 border-b border-gray-100">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
 
-                            {isActive && (
-                                <span className="absolute inset-x-0 -bottom-4 h-0.5 rounded-full bg-[#2196F3]"/>
-                            )}
-                        </button>
-                    )
-                })}
-            </div>
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`relative -mb-px whitespace-nowrap pb-4 text-sm transition-colors ${
+                isActive
+                  ? "font-semibold text-[#2196F3]"
+                  : "text-[#607D8B] hover:text-[#263238]"
+              }`}
+            >
+              {t(`courses.courseDetailsTabs.${tab.labelKey}`)}
 
-            {/* tab content */}
-            <div className="scroll-mt-6 pt-6">
-                {activeTab === "description" && (
-                        <div className="space-y-6 text-sm leading-7 text-[#546E7A]"> 
-                            <h3 className="mb-3 text-base font-bold text-[#263238]">توضیحات دوره</h3>
+              {isActive && (
+                <span className="absolute inset-x-0 -bottom-4 h-0.5 rounded-full bg-[#2196F3]" />
+              )}
+            </button>
+          );
+        })}
+      </div>
 
-                            <p>{description}</p>
-                        </div>
-                )}
+      {/* Tab Content */}
+      <div className="scroll-mt-6 pt-6">
+        {activeTab === "description" && (
+          <div className="space-y-6 text-sm leading-7 text-[#546E7A]">
+            <h3 className="mb-3 text-base font-bold text-[#263238]">
+              {t("courses.courseDetailsTabs.descriptionTitle")}
+            </h3>
 
-                {activeTab === "preview" && (
-                   <CoursePreview sections={sections ?? []} />
-                )}
+            <p>{description}</p>
+          </div>
+        )}
 
-                {activeTab === "reviews" && (
-                    <CourseComments 
-                      courseId={id} 
-                      showCommentForm={showCommentForm} 
-                      onCloseCommentForm={onCloseCommentForm}
-                    />
-                )}
-            </div>
-        </section>
-    )
-}
+        {activeTab === "preview" && (
+          <CoursePreview sections={sections ?? []} />
+        )}
 
-export default CourseDetailsTabs
+        {activeTab === "reviews" && (
+          <CourseComments
+            courseId={id}
+            showCommentForm={showCommentForm}
+            onCloseCommentForm={onCloseCommentForm}
+          />
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default CourseDetailsTabs;

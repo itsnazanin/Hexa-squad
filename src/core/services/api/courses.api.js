@@ -7,9 +7,6 @@ export const getCourseApi = async (params = {}) => {
 
     const language = getApiLanguage(lang)
 
-      console.log("params lang:", lang);
-      console.log("converted language:", language);
-
     const response = await apiClient.get("/courses", {
         params: {
             ...queryParams,

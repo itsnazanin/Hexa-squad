@@ -65,17 +65,17 @@ const Footer = () => {
         {/* Footer Links */}
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 pt-2 text-center text-sm font-light text-white opacity-60 sm:gap-x-8 sm:text-base">
 
-          <p className="cursor-pointer border-l pl-5 sm:pl-8">
+          <a href='/courses' className="cursor-pointer border-l pl-5 sm:pl-8">
             {t("footer.courses")}
-          </p>
+          </a>
 
-          <p className="cursor-pointer">
+          <a href='/about-us' className="cursor-pointer">
             {t("footer.aboutUs")}
-          </p>
+          </a>
 
-          <p className="cursor-pointer border-r pr-5 sm:pr-8">
-            {t("footer.rules")}
-          </p>
+          <a href='/blogs' className="cursor-pointer border-r pr-5 sm:pr-8">
+            {t("footer.blogs")}
+          </a>
 
         </div>
 

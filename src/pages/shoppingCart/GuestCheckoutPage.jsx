@@ -2,12 +2,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { guestCheckoutApi } from "@/core/services/api/cart.api";
 import { getGuestCart } from "@/features/cart/utils/guestCart";
 
 const GuestCheckoutPage = () => {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
+
+  const isRTL = i18n.dir() === "rtl";
 
   const [formData, setFormData] = useState({
     guestName: "",
@@ -16,7 +20,6 @@ const GuestCheckoutPage = () => {
   });
 
   const guestCart = getGuestCart();
-
   const courseIds = guestCart.map((item) => item.courseId);
 
   const checkoutMutation = useMutation({
@@ -25,18 +28,13 @@ const GuestCheckoutPage = () => {
     onSuccess: (data) => {
       const { order, guestCheckoutToken } = data;
 
-      // نگهداری موقت اطلاعات سفارش برای مرحله پرداخت
       sessionStorage.setItem(
         `guest-checkout-${order.id}`,
         guestCheckoutToken
       );
 
-      sessionStorage.setItem(
-        "guest-order-id",
-        String(order.id)
-      );
+      sessionStorage.setItem("guest-order-id", String(order.id));
 
-      // فعلاً سبد را پاک نمی‌کنیم؛ بعد از پرداخت موفق پاک خواهد شد.
       navigate("/guest-payment");
     },
   });
@@ -66,37 +64,44 @@ const GuestCheckoutPage = () => {
 
   if (guestCart.length === 0) {
     return (
-      <div className="container mx-auto mt-20 py-20 text-center">
-        <p>سبد خرید شما خالی است.</p>
+      <div
+        dir={isRTL ? "rtl" : "ltr"}
+        className="container mx-auto mt-20 py-20 text-center"
+      >
+        <p>{t("guestCheckout.emptyCart")}</p>
 
         <button
           onClick={() => navigate("/courses")}
           className="mt-4 rounded-lg bg-primary px-6 py-3 text-white"
         >
-          مشاهده دوره‌ها
+          {t("guestCheckout.browseCourses")}
         </button>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto max-w-2xl mt-20 px-4 py-16">
+    <div
+      dir={isRTL ? "rtl" : "ltr"}
+      className="container mx-auto max-w-2xl mt-20 px-4 py-16"
+    >
       <h1 className="mb-3 text-2xl font-bold">
-        تکمیل اطلاعات خرید
+        {t("guestCheckout.title")}
       </h1>
 
       <p className="mb-8 text-gray-500">
-        برای ادامه خرید، اطلاعات خود را وارد کنید.
+        {t("guestCheckout.description")}
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
 
         <div>
-          <label className="mb-2 block">
-            نام و نام خانوادگی
+          <label htmlFor="guestName" className="mb-2 block">
+            {t("guestCheckout.fullName")}
           </label>
 
           <input
+            id="guestName"
             type="text"
             name="guestName"
             value={formData.guestName}
@@ -104,17 +109,18 @@ const GuestCheckoutPage = () => {
             required
             minLength={2}
             maxLength={100}
-            placeholder="نام و نام خانوادگی"
+            placeholder={t("guestCheckout.fullNamePlaceholder")}
             className="w-full rounded-lg border p-3 outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-2 block">
-            شماره موبایل
+          <label htmlFor="guestPhone" className="mb-2 block">
+            {t("guestCheckout.phone")}
           </label>
 
           <input
+            id="guestPhone"
             type="tel"
             name="guestPhone"
             value={formData.guestPhone}
@@ -127,11 +133,12 @@ const GuestCheckoutPage = () => {
         </div>
 
         <div>
-          <label className="mb-2 block">
-            ایمیل (اختیاری)
+          <label htmlFor="guestEmail" className="mb-2 block">
+            {t("guestCheckout.email")}
           </label>
 
           <input
+            id="guestEmail"
             type="email"
             name="guestEmail"
             value={formData.guestEmail}
@@ -144,7 +151,7 @@ const GuestCheckoutPage = () => {
         {checkoutMutation.isError && (
           <p className="text-sm text-red-500">
             {checkoutMutation.error?.response?.data?.message ||
-              "خطایی هنگام ایجاد سفارش رخ داد."}
+              t("guestCheckout.checkoutError")}
           </p>
         )}
 
@@ -154,8 +161,8 @@ const GuestCheckoutPage = () => {
           className="w-full rounded-lg bg-primary p-3 text-white disabled:opacity-50"
         >
           {checkoutMutation.isPending
-            ? "در حال ثبت سفارش..."
-            : "ادامه و پرداخت"}
+            ? t("guestCheckout.submitting")
+            : t("guestCheckout.continuePayment")}
         </button>
 
       </form>
@@ -163,4 +170,4 @@ const GuestCheckoutPage = () => {
   );
 };
 
-export default GuestCheckoutPage;
+export default GuestCheckoutPage

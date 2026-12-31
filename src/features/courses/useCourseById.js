@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { getCourseByIdApi } from "@/core/services/api/courses.api";
 
-export const useCourseById = ( courseId ) => {
+export const useCourseById = ( courseId , lang = "FA" ) => {
     return useQuery({
         queryKey: [
             "course",
             courseId,
-            localStorage.getItem("language") || "fa"
+            lang
         ],
 
         queryFn: () => {
@@ -14,7 +14,7 @@ export const useCourseById = ( courseId ) => {
                 throw new Error("course id is required")
             }
 
-            return getCourseByIdApi(courseId)
+            return getCourseByIdApi(courseId , lang)
         },
 
         enabled: Boolean(courseId)

@@ -17,15 +17,10 @@ export const getBlogsApi = async (params = {}) => {
     return response.data
 }
 
-export const getBlogByIdApi = async (blogId) => {
-    const language = getApiLanguage(
-        localStorage.getItem("language") || "fa"
-    )
+export const getBlogByIdApi = async (blogId , params = {}) => {
 
     const response = await apiClient.get(`/blogs/${blogId}`, {
-        params: {
-            lang: language
-        }
+        params
     })
 
     return response.data

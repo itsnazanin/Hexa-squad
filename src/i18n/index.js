@@ -1,31 +1,37 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
 
 import fa from "./locales/fa.json";
 import en from "./locales/en.json";
 
-const savedLanguage = localStorage.getItem("language") || "fa";
-
 i18n
-    .use(initReactI18next)
-    .init({
-        resources: {
-            fa: {
-                translation: fa,
-                auth: fa
-            },
-            en: {
-                translation: en,
-                auth: en
-            },
-        },
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources: {
+      fa: {
+        translation: fa,
+        auth: fa,
+      },
+      en: {
+        translation: en,
+        auth: en,
+      },
+    },
 
-        lng: savedLanguage,
-        fallbackLng: "en",
+    fallbackLng: "fa",
+    supportedLngs: ["fa", "en"],
 
-        interpolation: {
-            escapeValue: false,
-        },
-    });
+    detection: {
+      order: ["localStorage"],
+      lookupLocalStorage: "language",
+      caches: ["localStorage"],
+    },
 
-export default i18n;
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+
+export default i18n

@@ -1,17 +1,19 @@
 
 import { useEffect, useState } from "react";
 import { Camera } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import userProfile from "@/assets/images/author1.jpg";
 
-import {
-  getMyProfileApi,
-  uploadMyAvatarApi,
-} from "@/core/services/api/users.api";
+import { getMyProfileApi, uploadMyAvatarApi } from "@/core/services/api/users.api";
 
 import AvatarUploadModal from "@/components/user-panel/AvatarUploadModal";
 
 function UserInfo() {
+  const { t, i18n } = useTranslation();
+
+  const isRTL = i18n.dir() === "rtl";
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -27,7 +29,7 @@ function UserInfo() {
       setUser(result.data);
     } catch (err) {
       console.error("UserInfo profile error:", err);
-      setError("دریافت اطلاعات کاربر با مشکل مواجه شد.");
+      setError(t("dashboard.userInfo.fetchError"));
     } finally {
       setLoading(false);
     }
@@ -59,7 +61,7 @@ function UserInfo() {
 
       setError(
         err.response?.data?.message ||
-        "آپلود عکس پروفایل ناموفق بود."
+          t("dashboard.userInfo.uploadError")
       );
     } finally {
       setUploading(false);
@@ -82,7 +84,7 @@ function UserInfo() {
   if (!user) {
     return (
       <p className="text-sm text-red-500">
-        {error || "اطلاعات کاربر در دسترس نیست."}
+        {error || t("dashboard.userInfo.unavailable")}
       </p>
     );
   }
@@ -105,11 +107,12 @@ function UserInfo() {
           type="button"
           onClick={() => setIsModalOpen(true)}
           className="relative w-12 h-12 md:w-20 md:h-20 rounded-full overflow-hidden group shrink-0"
-          title="تغییر عکس پروفایل"
+          title={t("dashboard.userInfo.changeAvatar")}
+          aria-label={t("dashboard.userInfo.changeAvatar")}
         >
           <img
             src={avatar}
-            alt={user.name || "کاربر"}
+            alt={user.name || t("dashboard.userInfo.user")}
             onError={(e) => {
               e.currentTarget.onerror = null;
               e.currentTarget.src = userProfile;
@@ -123,9 +126,13 @@ function UserInfo() {
         </button>
 
         {/* User Details */}
-        <div className="flex flex-col min-w-0 text-right md:text-center">
+        <div
+          className={`flex flex-col min-w-0 ${
+            isRTL ? "text-right" : "text-left"
+          } md:text-center`}
+        >
           <h3 className="font-semibold text-sm md:text-base truncate">
-            {user.name || "کاربر هگزا اسکواد"}
+            {user.name || t("dashboard.userInfo.hexasquadUser")}
           </h3>
 
           <p className="text-xs md:text-sm text-[#2e2e2ec7] truncate max-w-[220px] md:max-w-full">

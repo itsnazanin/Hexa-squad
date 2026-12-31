@@ -1,13 +1,11 @@
+import { useParams, useNavigate } from "react-router-dom";
+import { useTeacherDetail } from "@/features/teachers/useTeachersDetail";
+import { useTranslation } from "react-i18next";
 
-import { useParams } from "react-router-dom"
-import { useTeacherDetail } from "@/features/teachers/useTeachersDetail"
-import { useNavigate } from "react-router-dom";
-
-
-const formatDate = (date) => {
+const formatDate = (date, locale) => {
   if (!date) return "";
 
-  return new Date(date).toLocaleDateString("fa-IR", {
+  return new Date(date).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
   });
@@ -15,26 +13,40 @@ const formatDate = (date) => {
 
 function TeachersDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+
+  const { t, i18n } = useTranslation();
+
+  const currentLanguage = i18n.resolvedLanguage || "fa";
+  const isRTL = currentLanguage.toLowerCase().startsWith("fa");
+
+  const apiLanguage = isRTL ? "FA" : "EN";
+  const locale = isRTL ? "fa-IR" : "en-US";
+
   const teacherId = Number(id);
 
   const { data, isLoading, isError } = useTeacherDetail(teacherId, {
-    lang: "FA",
-  })
-
-  const navigate = useNavigate()
+    lang: apiLanguage,
+  });
 
   if (isLoading) {
     return (
-      <div className="py-32 text-center text-gray-500">
-        در حال دریافت اطلاعات استاد...
+      <div
+        dir={isRTL ? "rtl" : "ltr"}
+        className="py-32 text-center text-gray-500"
+      >
+        {t("teacherDetail.loading")}
       </div>
     );
   }
 
   if (isError || !data?.teacher) {
     return (
-      <div className="py-32 text-center text-red-500">
-        دریافت اطلاعات استاد با خطا مواجه شد.
+      <div
+        dir={isRTL ? "rtl" : "ltr"}
+        className="py-32 text-center text-red-500"
+      >
+        {t("teacherDetail.error")}
       </div>
     );
   }
@@ -44,98 +56,104 @@ function TeachersDetail() {
   const socialLinks = [
     { label: "GitHub", url: teacher.socialLinks?.github },
     { label: "LinkedIn", url: teacher.socialLinks?.linkedin },
-    { label: "وب‌سایت", url: teacher.socialLinks?.website },
+    { label: t("teacherDetail.website"), url: teacher.socialLinks?.website },
     { label: "YouTube", url: teacher.socialLinks?.youtube },
   ].filter((item) => item.url);
 
   return (
-    <div className="w-full min-h-screen bg-[#f7faff] py-12" dir="rtl">
-      <div className="max-w-7xl mx-auto px-6 mt-[90px]">
-
-        
-        <section className="bg-white rounded-3xl shadow-sm p-8 flex flex-col md:flex-row gap-8 items-center">
-
-          <div className="w-40 h-40 shrink-0">
+    <div
+      className="min-h-screen w-full bg-[#f7faff] py-12"
+      dir={isRTL ? "rtl" : "ltr"}
+    >
+      <div className="mx-auto mt-[90px] max-w-7xl px-6">
+        {/* Teacher Profile */}
+        <section className="flex flex-col items-center gap-8 rounded-3xl bg-white p-8 shadow-sm md:flex-row">
+          <div className="h-40 w-40 shrink-0">
             {teacher.avatar ? (
               <img
                 src={teacher.avatar}
                 alt={teacher.name}
-                className="w-full h-full object-cover rounded-2xl"
+                className="h-full w-full rounded-2xl object-cover"
               />
             ) : (
-              <div className="w-full h-full rounded-2xl bg-blue-100 text-blue-500 flex items-center justify-center text-5xl font-bold">
+              <div className="flex h-full w-full items-center justify-center rounded-2xl bg-blue-100 text-5xl font-bold text-blue-500">
                 {teacher.name?.charAt(0)}
               </div>
             )}
           </div>
 
-          <div className="flex-1 text-center md:text-right">
+          <div className="flex-1 text-center md:text-start">
             <h1 className="text-3xl font-bold text-gray-800">
               {teacher.name}
             </h1>
 
             {teacher.title && (
-              <p className="text-blue-600 mt-2 font-medium">
+              <p className="mt-2 font-medium text-blue-600">
                 {teacher.title}
               </p>
             )}
 
-            <p className="text-gray-600 leading-8 mt-4">
-              {teacher.bio || "توضیحاتی برای این استاد ثبت نشده است."}
+            <p className="mt-4 leading-8 text-gray-600">
+              {teacher.bio || t("teacherDetail.noBio")}
             </p>
           </div>
         </section>
 
-        
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-8">
-
-          <div className="bg-white rounded-2xl p-6 text-center shadow-sm">
+        {/* Statistics */}
+        <section className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
             <p className="text-3xl font-bold text-blue-600">
               {teacher.coursesCount}
             </p>
-            <p className="text-gray-500 mt-2">دوره آموزشی</p>
+            <p className="mt-2 text-gray-500">
+              {t("teacherDetail.courses")}
+            </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 text-center shadow-sm">
+          <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
             <p className="text-3xl font-bold text-blue-600">
               {teacher.totalStudents}
             </p>
-            <p className="text-gray-500 mt-2">دانشجو</p>
+            <p className="mt-2 text-gray-500">
+              {t("teacherDetail.students")}
+            </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 text-center shadow-sm">
+          <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
             <p className="text-3xl font-bold text-blue-600">
               {teacher.experienceYears}
             </p>
-            <p className="text-gray-500 mt-2">سال تجربه کاری</p>
+            <p className="mt-2 text-gray-500">
+              {t("teacherDetail.experience")}
+            </p>
           </div>
-
         </section>
 
+        {/* Education */}
         {teacher.education && (
-          <section className="bg-white rounded-3xl shadow-sm p-8 mt-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-4">
-              تحصیلات
+          <section className="mt-8 rounded-3xl bg-white p-8 shadow-sm">
+            <h2 className="mb-4 text-xl font-bold text-gray-800">
+              {t("teacherDetail.education")}
             </h2>
 
-            <p className="text-gray-600 leading-8">
+            <p className="leading-8 text-gray-600">
               {teacher.education}
             </p>
           </section>
         )}
 
-       
+        {/* Skills */}
         {teacher.skills?.length > 0 && (
-          <section className="bg-white rounded-3xl shadow-sm p-8 mt-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-6">
-              مهارت‌ها و تخصص‌ها
+          <section className="mt-8 rounded-3xl bg-white p-8 shadow-sm">
+            <h2 className="mb-6 text-xl font-bold text-gray-800">
+              {t("teacherDetail.skills")}
             </h2>
 
             <div className="flex flex-wrap gap-3">
               {teacher.skills.map((skill) => (
                 <span
                   key={skill.id}
-                  className="bg-blue-50 text-blue-700 px-5 py-3 rounded-xl text-sm font-medium"
+                  className="rounded-xl bg-blue-50 px-5 py-3 text-sm font-medium text-blue-700"
                 >
                   {skill.name}
                 </span>
@@ -144,37 +162,43 @@ function TeachersDetail() {
           </section>
         )}
 
-        
+        {/* Experiences */}
         {teacher.experiences?.length > 0 && (
-          <section className="bg-white rounded-3xl shadow-sm p-8 mt-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-6">
-              سوابق کاری
+          <section className="mt-8 rounded-3xl bg-white p-8 shadow-sm">
+            <h2 className="mb-6 text-xl font-bold text-gray-800">
+              {t("teacherDetail.experiences")}
             </h2>
 
             <div className="space-y-8">
               {teacher.experiences.map((experience) => (
                 <div
                   key={experience.id}
-                  className="border-r-2 border-blue-200 pr-5"
+                  className={`border-blue-200 ${
+                    isRTL
+                      ? "border-r-2 pr-5"
+                      : "border-l-2 pl-5"
+                  }`}
                 >
-                  <h3 className="font-bold text-gray-800 text-lg">
+                  <h3 className="text-lg font-bold text-gray-800">
                     {experience.position}
                   </h3>
 
-                  <p className="text-blue-600 mt-2">
+                  <p className="mt-2 text-blue-600">
                     {experience.company}
                   </p>
 
-                  <p className="text-sm text-gray-500 mt-2">
-                    {formatDate(experience.startDate)}
-                    {" تا "}
+                  <p className="mt-2 text-sm text-gray-500">
+                    {formatDate(experience.startDate, locale)}
+                    {" "}
+                    {t("teacherDetail.to")}
+                    {" "}
                     {experience.isCurrent
-                      ? "اکنون"
-                      : formatDate(experience.endDate)}
+                      ? t("teacherDetail.present")
+                      : formatDate(experience.endDate, locale)}
                   </p>
 
                   {experience.description && (
-                    <p className="text-gray-600 leading-8 mt-3">
+                    <p className="mt-3 leading-8 text-gray-600">
                       {experience.description}
                     </p>
                   )}
@@ -184,38 +208,38 @@ function TeachersDetail() {
           </section>
         )}
 
-        
+        {/* Achievements */}
         {teacher.achievements?.length > 0 && (
-          <section className="bg-white rounded-3xl shadow-sm p-8 mt-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-6">
-              افتخارات و گواهینامه‌ها
+          <section className="mt-8 rounded-3xl bg-white p-8 shadow-sm">
+            <h2 className="mb-6 text-xl font-bold text-gray-800">
+              {t("teacherDetail.achievements")}
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {teacher.achievements.map((achievement) => (
                 <div
                   key={achievement.id}
-                  className="border border-gray-100 rounded-2xl p-5"
+                  className="rounded-2xl border border-gray-100 p-5"
                 >
                   <h3 className="font-bold text-gray-800">
                     {achievement.title}
                   </h3>
 
                   {achievement.organization && (
-                    <p className="text-blue-600 mt-2">
+                    <p className="mt-2 text-blue-600">
                       {achievement.organization}
                     </p>
                   )}
 
                   {achievement.description && (
-                    <p className="text-gray-500 text-sm leading-7 mt-3">
+                    <p className="mt-3 text-sm leading-7 text-gray-500">
                       {achievement.description}
                     </p>
                   )}
 
                   {achievement.achievedAt && (
-                    <p className="text-xs text-gray-400 mt-3">
-                      {formatDate(achievement.achievedAt)}
+                    <p className="mt-3 text-xs text-gray-400">
+                      {formatDate(achievement.achievedAt, locale)}
                     </p>
                   )}
 
@@ -224,9 +248,9 @@ function TeachersDetail() {
                       href={achievement.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block text-blue-600 text-sm mt-4 hover:underline"
+                      className="mt-4 inline-block text-sm text-blue-600 hover:underline"
                     >
-                      مشاهده گواهینامه
+                      {t("teacherDetail.viewCertificate")}
                     </a>
                   )}
                 </div>
@@ -235,29 +259,29 @@ function TeachersDetail() {
           </section>
         )}
 
-        
+        {/* Contact */}
         {(socialLinks.length > 0 || teacher.email || teacher.phone) && (
-          <section className="bg-white rounded-3xl shadow-sm p-8 mt-8">
-            <h2 className="text-xl font-bold text-gray-800 mb-6">
-              راه‌های ارتباطی
+          <section className="mt-8 rounded-3xl bg-white p-8 shadow-sm">
+            <h2 className="mb-6 text-xl font-bold text-gray-800">
+              {t("teacherDetail.contact")}
             </h2>
 
             <div className="flex flex-wrap gap-4">
               {teacher.email && (
                 <a
                   href={`mailto:${teacher.email}`}
-                  className="text-blue-600 bg-blue-50 px-5 py-3 rounded-xl"
+                  className="rounded-xl bg-blue-50 px-5 py-3 text-blue-600"
                 >
-                  ایمیل
+                  {t("teacherDetail.email")}
                 </a>
               )}
 
               {teacher.phone && (
                 <a
                   href={`tel:${teacher.phone}`}
-                  className="text-blue-600 bg-blue-50 px-5 py-3 rounded-xl"
+                  className="rounded-xl bg-blue-50 px-5 py-3 text-blue-600"
                 >
-                  تماس تلفنی
+                  {t("teacherDetail.phone")}
                 </a>
               )}
 
@@ -267,7 +291,7 @@ function TeachersDetail() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 bg-blue-50 px-5 py-3 rounded-xl"
+                  className="rounded-xl bg-blue-50 px-5 py-3 text-blue-600"
                 >
                   {item.label}
                 </a>
@@ -276,54 +300,54 @@ function TeachersDetail() {
           </section>
         )}
 
-        
+        {/* Courses */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            دوره‌های تدریس‌شده توسط استاد
+          <h2 className="mb-6 text-2xl font-bold text-gray-800">
+            {t("teacherDetail.taughtCourses")}
           </h2>
 
-          {teacher.courses?.length === 0 ? (
+          {!teacher.courses?.length ? (
             <p className="text-gray-500">
-              هنوز دوره‌ای برای این استاد ثبت نشده است.
+              {t("teacherDetail.noCourses")}
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {teacher.courses.map((course) => (
                 <div
                   onClick={() => navigate(`/courses/${course.id}`)}
                   key={course.id}
-                  className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                  className="cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm transition-shadow hover:shadow-md"
                 >
                   {course.thumbnail ? (
                     <img
                       src={course.thumbnail}
                       alt={course.title}
-                      className="w-full h-48 object-cover"
+                      className="h-48 w-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-48 bg-blue-50 flex items-center justify-center text-blue-400">
-                      بدون تصویر
+                    <div className="flex h-48 items-center justify-center bg-blue-50 text-blue-400">
+                      {t("teacherDetail.noImage")}
                     </div>
                   )}
 
                   <div className="p-5">
-                    <h3 className="font-bold text-lg cursor-pointer text-gray-800 hover:text-gray-500 hover:transition-colors">
+                    <h3 className="cursor-pointer text-lg font-bold text-gray-800 transition-colors hover:text-gray-500">
                       {course.title}
                     </h3>
 
-                    <p className="text-sm text-gray-500 mt-3 line-clamp-2">
+                    <p className="mt-3 line-clamp-2 text-sm text-gray-500">
                       {course.shortDescription}
                     </p>
 
-                    <div className="flex justify-between items-center mt-6 text-sm text-gray-600">
+                    <div className="mt-6 flex items-center justify-between text-sm text-gray-600">
                       <span>
-                        {course.studentCount} دانشجو
+                        {course.studentCount} {t("teacherDetail.students")}
                       </span>
 
                       <span className="font-bold text-blue-600">
                         {course.price === 0
-                          ? "رایگان"
-                          : `${course.price.toLocaleString("fa-IR")} تومان`}
+                          ? t("teacherDetail.free")
+                          : `${course.price.toLocaleString(locale)} ${t("teacherDetail.currency")}`}
                       </span>
                     </div>
                   </div>
@@ -332,10 +356,9 @@ function TeachersDetail() {
             </div>
           )}
         </section>
-
       </div>
     </div>
-  )
+  );
 }
 
 export default TeachersDetail

@@ -37,7 +37,7 @@ function TeachersBottomSection() {
         isLoading: categoriesLoading,
         isError: categoriesError,
     } = useCategories({
-        lang: "FA"
+        lang: currentLanguage
     })
 
     const {
@@ -113,7 +113,7 @@ function TeachersBottomSection() {
                                 : "bg-white text-gray-700 hover:bg-blue-100 hover:text-blue-500"
                         }`}
                     >
-                        همه اساتید
+                        {t("teachers.allTeacher")}
                     </button>
 
                     {categoriesLoading ? (

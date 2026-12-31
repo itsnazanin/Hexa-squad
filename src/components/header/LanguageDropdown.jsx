@@ -15,9 +15,10 @@ const LanguageDropdown = () => {
   ];
 
   const changeLanguage = async (language) => {
-    await i18n.changeLanguage(language);
-    setIsOpen(false);
-  };
+    await i18n.changeLanguage(language)
+    localStorage.setItem("language", language)
+    setIsOpen(false)
+  }
 
   return (
     <div className="relative">

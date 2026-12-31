@@ -2,11 +2,14 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { Outlet } from "react-router-dom";
 import PannelSidebar from "./PannelSidebar";
+import { useTranslation } from "react-i18next";
 
 function DashboardLayout() {
 
+  const { t } = useTranslation()
+
     useEffect(() => {
-    toast.success("به پنل کاربری هگزا اسکواد خوش آمدید!");
+    toast.success(t("profile.welcome"));
      }, [])
 
      

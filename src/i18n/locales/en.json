@@ -5,12 +5,25 @@
     "teachers": "teachers",
     "blogs": "Blogs",
     "login": "login",
+    "forgotPassword": "Forgot Password",
+    "rememberMe": "Remember Me",
+    "password": "password",
+    "phone": "phone number",
     "contactUs": "contact us",
     "search": "Search",
     "loading": "Loading...",
     "error": "Something went wrong",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "hexaSquad": "Hexa Squad",
+    "forgetPassword": {
+        "title": "Login with Verification Code",
+        "description": "Enter the mobile number you registered with. A verification code will be sent to you.",
+        "phonePlaceholder": "Mobile number",
+        "cancel": "Cancel",
+        "submit": "Send Verification Code",
+        "loading": "Sending..."
+    }
   },
 
   "home": {
@@ -63,7 +76,57 @@
             "subHeading": "It matters who you learn from !!",
             "title": "Learn programming with the best",
             "description": "Programming training is one of the popular courses in the field of information technology. Programming is a skill that enables individuals to create and develop computer software."
+        },
+        "courseDetails": {
+            "ratingAlt": "Course rating",
+            "ratingCount": "Rated by {{count}} people",
+            "writeComment": "Write a Review",
+            "reactionQuestion": "Are you satisfied with this course?",
+            "likeAlt": "Like",
+            "dislikeAlt": "Dislike"
+        },
+
+        "courseDetailsList": {
+            "title": "Course Information",
+            "studentIconAlt": "Student icon",
+            "studentCount": "Number of Students",
+            "statusIconAlt": "Course status icon",
+            "courseStatus": "Course Status",
+            "calendarIconAlt": "Calendar icon",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "unknownDate": "Date unavailable",
+            "unknown": "Unknown",
+            "adding": "Adding...",
+            "added": "Added",
+            "addToCart": "Add to Cart",
+            "currency": "Toman",
+            "addSuccess": "Course successfully added to your cart.",
+            "addError": "Failed to add the course to your cart.",
+            "teacherImageAlt": "Teacher image",
+            "teacherIconAlt": "Teacher icon",
+            "unknownTeacher": "Unknown Teacher",
+            "status": {
+            "ACTIVE": "Ongoing",
+            "UPCOMING": "Upcoming",
+            "COMPLETED": "Completed",
+            "CANCELLED": "Cancelled"
+            }
+        },
+
+        "courseDetailsTabs": {
+            "descriptionTab": "Description",
+            "previewTab": "Previews",
+            "reviewsTab": "Reviews",
+            "descriptionTitle": "Course Description"
+        },
+
+        "coursePreview": {
+            "noSections": "No sections have been added to this course yet.",
+            "section": "Section {{order}}: {{title}}",
+            "noLessons": "No lessons have been added to this section yet."
         }
+
   },
 
    "categories": {
@@ -89,6 +152,7 @@
 
     "teachers": {
         "sectionTitle": "Top Instructors",
+        "allTeacher": "All Teachers",
         "loading": "Loading...",
         "error": "Failed to load instructors",
         "previous": "Previous slide",
@@ -104,6 +168,32 @@
         }
     },
 
+    
+    "teacherDetail": {
+        "loading": "Loading teacher information...",
+        "error": "Failed to load teacher information.",
+        "noBio": "No description is available for this instructor.",
+        "website": "Website",
+        "courses": "Courses",
+        "students": "Students",
+        "experience": "Years of Experience",
+        "education": "Education",
+        "skills": "Skills & Expertise",
+        "experiences": "Work Experience",
+        "to": "to",
+        "present": "Present",
+        "achievements": "Achievements & Certificates",
+        "viewCertificate": "View Certificate",
+        "contact": "Contact Information",
+        "email": "Email",
+        "phone": "Phone",
+        "taughtCourses": "Courses Taught by This Instructor",
+        "noCourses": "No courses have been added for this instructor yet.",
+        "noImage": "No Image",
+        "free": "Free",
+        "currency": "Toman"
+    },
+
     "blogs": {
         "title": "News and Articles",
         "loading":"Loading...",
@@ -114,6 +204,43 @@
             "title": "Hexa Squad News and Articles",
             "description": "Programming training is one of the popular courses in the field of information technology. Programming is a skill that enables individuals to create and develop computer software."
         }
+    },
+
+
+    "blogComments": {
+        "loading": "Loading comments...",
+        "fetchError": "Failed to load comments.",
+        "title": "Comments on this Article",
+        "writeComment": "Write your comment",
+        "placeholder": "What do you think about this article?",
+        "submitError": "Failed to submit your comment.",
+        "submitSuccess": "Your comment has been submitted successfully.",
+        "submitting": "Submitting...",
+        "submit": "Submit Comment",
+        "empty": "No comments have been posted on this article yet.",
+        "defaultUser": "User",
+        "reply": "Reply"
+    },
+
+
+    "blogDetail": {
+        "loading": "Loading article...",
+        "error": "Failed to load article:",
+        "notFound": "The requested article could not be found.",
+        "noTranslation": "No translation is available for this language.",
+        "views": "views",
+        "share": "Share",
+        "shareIconAlt": "Share icon",
+        "shareTwitter": "Share on Twitter",
+        "shareFacebook": "Share on Facebook",
+        "copyLink": "Copy article link",
+        "linkCopied": "Article link copied.",
+        "starsAlt": "Article rating",
+        "ratingCount": "{{count}} ratings",
+        "addComment": "Add a Comment",
+        "reactionQuestion": "Did you enjoy this article?",
+        "editorialTeam": "HexaSquad Editorial Team",
+        "extraParagraph": "This example was based on learning from a book, but the same principle applies to videos, podcasts, and any other learning resource. Each time you revisit the material, you review what you learned and discover important points you may have missed before. That is the key idea."
     },
 
     "contactUs": {
@@ -138,14 +265,183 @@
         "message": "Send Message"
     },
 
-        "footer": {
+    "profile": {
+        "welcome": "Welcome to Hexa Squad Panel !",
+        "avatar": {
+        "title": "Change Profile Picture",
+        "previewAlt": "Image Preview",
+        "noImage": "No image selected",
+        "chooseImage": "Choose Image",
+        "invalidImage": "Please select an image file.",
+        "maxSize": "Image size must not exceed 5 MB.",
+        "selectFirst": "Please select an image first.",
+        "cancel": "Cancel",
+        "uploading": "Uploading...",
+        "confirm": "Confirm"
+        }
+    },
+
+     "dashboard": {
+        "sidebar": {
+            "dashboard": "Dashboard",
+            "myCourses": "My Courses",
+            "profile": "Edit Profile",
+            "more": "More",
+            "changePassword": "Change Password",
+            "logout": "Log Out",
+            "logoutTitle": "Log Out",
+            "logoutDescription": "Are you sure you want to log out of your account?",
+            "cancel": "Cancel",
+            "loggingOut": "Logging out...",
+            "confirmLogout": "Yes, Log Out"
+        },
+        "userInfo": {
+            "fetchError": "Failed to load user information.",
+            "uploadError": "Profile picture upload failed.",
+            "unavailable": "User information is unavailable.",
+            "changeAvatar": "Change profile picture",
+            "user": "User",
+            "hexasquadUser": "HexaSquad User"
+        },
+        "changePassword": {
+            "title": "Change Password",
+            "description": "Update your password to keep your account secure.",
+            "currentPassword": "Current Password",
+            "currentPlaceholder": "Enter your current password",
+            "newPassword": "New Password",
+            "newPlaceholder": "Enter your new password",
+            "confirmPassword": "Confirm New Password",
+            "confirmPlaceholder": "Re-enter your new password",
+            "minLength": "Your new password must be at least 8 characters long.",
+            "passwordMismatch": "The new password and confirmation do not match.",
+            "success": "Your password has been changed successfully.",
+            "error": "Failed to change your password.",
+            "showPassword": "Show password",
+            "hidePassword": "Hide password",
+            "loading": "Changing password...",
+            "submit": "Change Password"
+        },
+        "home": {
+            "fetchError": "Failed to load dashboard information.",
+            "coursesError": "Failed to load your courses.",
+            "walletBalance": "Wallet Balance (Toman)",
+            "purchasedCourses": "Purchased Courses",
+            "commentsCount": "Comments",
+            "supportTickets": "Support Tickets",
+            "cart": "Shopping Cart",
+            "notifications": "Notifications",
+            "welcome": "Hello, {{name}}!",
+            "user": "Dear User",
+            "welcomeDescription": "Welcome to your HexaSquad dashboard",
+            "illustrationAlt": "Dashboard illustration",
+            "loadingDashboard": "Loading dashboard information...",
+            "myCourses": "My Courses",
+            "viewAll": "View All",
+            "loadingCourses": "Loading your courses...",
+            "noCourses": "You haven't purchased any courses yet.",
+            "browseCourses": "Browse Courses",
+            "course": "Course",
+            "purchased": "Purchased",
+            "untitledCourse": "Untitled Course",
+            "courseDescriptionFallback": "Visit the course page to view its details and content.",
+            "viewCourse": "View Course"
+        },
+        "myCourses": {
+            "title": "My Courses",
+            "description": "Here you can view the courses you have purchased.",
+            "fetchError": "Failed to load your purchased courses.",
+            "loading": "Loading your courses...",
+            "retry": "Try Again",
+            "empty": "There are currently no courses to display.",
+            "browseCourses": "Browse Courses",
+            "defaultTitle": "Course",
+            "defaultDescription": "Visit the course page to view its details.",
+            "purchased": "Purchased",
+            "viewCourse": "View Course"
+        },
+        "editProfile": {
+            "title": "Edit Profile",
+            "fetchError": "Failed to load profile information.",
+            "loading": "Loading profile information...",
+            "firstName": "First Name",
+            "firstNamePlaceholder": "Enter your first name",
+            "lastName": "Last Name",
+            "lastNamePlaceholder": "Enter your last name",
+            "email": "Email",
+            "emailPlaceholder": "Enter your email address",
+            "phone": "Phone Number",
+            "phonePlaceholder": "Enter your phone number",
+            "success": "Profile information saved successfully.",
+            "saveError": "Failed to save profile information.",
+            "saving": "Saving...",
+            "submit": "Save Changes"
+        }
+    },
+
+    
+    "cart": {
+            "loading": "Loading your cart...",
+            "error": "Failed to load cart information.",
+            "title": "My Shopping Cart",
+            "description": "Review the courses you've selected.",
+            "emptyTitle": "Your cart is empty",
+            "emptyDescription": "You haven't added any courses to your cart yet.",
+            "browseCourses": "Browse Courses",
+            "defaultCourseTitle": "Course Title",
+            "defaultTeacher": "Course Instructor",
+            "courseTeacher": "Instructor",
+            "currency": "Toman",
+            "removeCourse": "Remove Course",
+            "orderSummary": "Order Summary",
+            "courseCount": "Number of Courses",
+            "courseUnit": "courses",
+            "totalPrice": "Total Price",
+            "payableAmount": "Amount Due",
+            "checkingOrder": "Checking your order...",
+            "checkout": "Review & Continue",
+            "checkoutSuccess": "Your order and course prices have been verified successfully.",
+            "checkoutError": "Failed to verify your order. Please try again.",
+            "backToCourses": "Back to Courses"
+    },
+
+    
+    "guestCheckout": {
+            "emptyCart": "Your shopping cart is empty.",
+            "browseCourses": "Browse Courses",
+            "title": "Complete Your Checkout Information",
+            "description": "Please enter your information to continue with your purchase.",
+            "fullName": "Full Name",
+            "fullNamePlaceholder": "Enter your full name",
+            "phone": "Mobile Number",
+            "email": "Email (Optional)",
+            "checkoutError": "An error occurred while creating your order.",
+            "submitting": "Creating your order...",
+            "continuePayment": "Continue to Payment"
+    },
+
+    
+    "payment": {
+            "invalidOrderId": "The order ID is invalid.",
+            "backToCart": "Back to Shopping Cart",
+            "successTitle": "Purchase Successful",
+            "successDescription": "Access to your purchased courses has been granted.",
+            "orderNumber": "Order Number",
+            "backToCourses": "Back to Courses",
+            "title": "Order Payment",
+            "description": "Click the button below to complete the test payment.",
+            "paymentError": "Payment failed.",
+            "processing": "Processing...",
+            "confirmPayment": "Confirm & Pay"
+    },
+
+    "footer": {
             "logo": "Hexa Squad",
             "description": "Our goal is to ensure easy access to services from anywhere in the country at the lowest possible rates, with no need for in-person visits throughout the entire registration process.",
             "text": "Sign up to receive news via email.",
             "tellMe": "Tell me!",
             "courses":"Training Courses",
             "aboutUs": "About Us",
-            "rules": "Rules and Regulations",
+            "blogs": "Blogs",
             "copyRight": "All material and intellectual rights for this collection belong to HexaSquad.ir."
         },
 
